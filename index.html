@@ -40,6 +40,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 .stamp-logo{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block}
+.collab{margin-top:-6px;font-size:14px;color:var(--muted);font-style:italic}
 .spots{justify-self:start;align-self:start;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--waymark);color:#1A1A10}
 .dm-hero{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;background:#1F3328;color:#EEF0E7;border-radius:18px;padding:30px}
 .dm-hero img{width:200px;height:200px;border-radius:50%}
@@ -855,10 +856,10 @@ const CONFIG = {
 /* Starting content, shown until you save hikes from Han's tools */
 const DEFAULT_HIKES = [
   {id:"xmas26",kind:"social",title:"Christmas pot luck & HHC awards",date:"2026-12-15",place:"House of Transformation",status:"open",price:"£10pp",note:"Bring a dish to share. The £10 covers the hire. We'll celebrate the year with the first Han's Hike Club awards."},
-  {id:"jan27",kind:"hike",title:"Han's Hike Club | Qi Gong & Breathwork Edition",date:"2027-01-16",place:"Location TBC",status:"open",price:"£10 + 20p fee",book:"https://hans-hike-club.thecliq.app/hans-hike-club-common-nature",note:"Start the year with a hike, qi gong and breathwork, together with Common Nature. Twenty places."},
-  {id:"feb27",kind:"hike",title:"Han's Birthday Hike with a Sauna Ending",date:"2027-02-20",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"Come and celebrate Han's birthday on the trail, then warm up in a sauna at the end."},
-  {id:"mar27",kind:"hike",title:"Bring a Parent Hike",date:"2027-03-14",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"Bring your mum, dad or a parent figure along for a walk and a good chat."},
-  {id:"apr27",kind:"hike",title:"Hike with a Sound Bath by Alune",date:"2027-04-11",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"A hike that slows right down with a sound bath from Alune."},
+  {id:"jan27",kind:"hike",title:"HHC | Qi Gong & Breathwork Edition",collab:"Common Nature",date:"2027-01-16",place:"Location TBC",status:"open",price:"£10 + 20p fee",book:"https://hans-hike-club.thecliq.app/hans-hike-club-common-nature",note:"Start the year with a hike, qi gong and breathwork, together with Common Nature. Twenty places."},
+  {id:"feb27",kind:"hike",title:"HHC | Bday & Sauna Edition",date:"2027-02-20",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"Come and celebrate Han's birthday on the trail, then warm up in a sauna at the end."},
+  {id:"mar27",kind:"hike",title:"HHC | The Parent Edition",date:"2027-03-14",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"Bring your mum, dad or a parent figure along for a walk and a good chat."},
+  {id:"apr27",kind:"hike",title:"HHC | Sound Bath Edition",collab:"Alune",date:"2027-04-11",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"A hike that slows right down with a sound bath from Alune."},
   {id:"dartmoor27",kind:"retreat",title:"Dartmoor Retreat 2027",date:"2027-04-30",label:"30 Apr – 3 May 2027",place:"Dartmoor National Park",status:"open",spots:"2 more spots left",logo:"photos/dartmoor-logo.jpg",details:"#dartmoor-retreat",note:"Mixed gender retreat. A May Bank Holiday weekend with a whole farm to ourselves, two big Dartmoor hikes and long evenings together."},
   {id:"girls27",kind:"retreat",title:"Women's Only Retreat 2027",date:"2027-09-30",label:"2027 · dates TBC",place:"Location TBC",status:"soon",note:"Women's only retreat. Our second, after Snowdon sold out. Tell me where you'd love to go."},
   {id:"tatra27",kind:"retreat",title:"Tatra Mountains Retreat 2027",date:"2027-10-15",label:"October 2027",place:"Tatra Mountains, Slovakia",status:"soon",note:"Our first abroad retreat: big mountains, alpine lakes and a few days away together. Details to follow."},
@@ -935,6 +936,7 @@ function hikeCard(h,past){
     <div class="when"><span class="date">${esc(h.label||fmt(h.date))}</span><span class="pill ${st[0]}">${st[1]}</span></div>
     <span class="kind">${esc(h.kind)}</span>
     <h3>${esc(h.title)}</h3>
+    ${h.collab?`<span class="collab">In collaboration with ${esc(h.collab)}</span>`:""}
     ${h.spots && !past?`<span class="spots">${esc(h.spots)}</span>`:""}
     ${meta?`<div class="meta">${meta}</div>`:""}
     ${h.note?`<p>${esc(h.note)}</p>`:""}
