@@ -279,7 +279,6 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <a href="#perks">Member perks</a>
       <a href="#shop">Merch</a>
       <a href="#community">Community</a>
-      <a href="#cliq">Join CLIQ</a>
       <a href="#out-of-office">Out of Office</a>
       <a href="#how">How it works</a>
       <a href="#say">Have your say</a>
@@ -423,6 +422,25 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <a class="btn way" data-cfg-href="whatsapp" href="#">Request to join the Community</a>
       <a class="btn ghost" href="#how">Read how it works first</a>
     </div>
+    <div class="ooo-section" id="cliq">
+      <div class="head" style="margin-bottom:18px">
+        <div>
+          <div class="mark">Where you book</div>
+          <h2 class="with-logo"><img src="photos/logo-cliq.png" alt="CLIQ logo">Join the CLIQ Community</h2>
+          <p>From 2027, every hike and retreat lives on CLIQ. It's where you book your place, pay, and chat with everyone else who's coming. The WhatsApp Community stays for Announcements and the general chat.</p>
+        </div>
+      </div>
+      <div class="grid4">
+        <div class="card"><span class="num">01</span><h3>Join the community</h3><p>Sign up to Han's Hike Club on CLIQ. It's free and takes a minute.</p></div>
+        <div class="card"><span class="num">02</span><h3>Pick a hike</h3><p>See every upcoming hike, collab edition and retreat in one place.</p></div>
+        <div class="card"><span class="num">03</span><h3>Book and pay</h3><p>Pay securely by card through Stripe. Hikes are from £10 plus a 20p booking fee.</p></div>
+        <div class="card"><span class="num">04</span><h3>Join the event chat</h3><p>Once you've booked, you're in that hike's chat for meeting points, carpools and pub orders.</p></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn way" data-cfg-href="cliq" href="#">Join the CLIQ Community</a>
+        <a class="btn ghost" href="#hikes">See upcoming hikes</a>
+      </div>
+    </div>
     <h2 style="margin-top:56px;font-size:32px">Follow along</h2>
     <div class="follow" style="margin-top:18px">
       <div class="card">
@@ -485,30 +503,6 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         </ol>
       </div>
     </div>
-  </section>
-
-  <!-- CLIQ -->
-  <section class="view" id="v-cliq" data-views="cliq">
-    <div class="head">
-      <div>
-        <div class="mark">Where you book</div>
-        <h2 class="with-logo"><img src="photos/logo-cliq.png" alt="CLIQ logo">Join the CLIQ Community</h2>
-        <p>From 2027, every hike and retreat lives on CLIQ. It's where you book your place, pay, and chat with everyone else who's coming.</p>
-      </div>
-      <a class="btn way" data-cfg-href="cliq" href="#">Join on CLIQ</a>
-    </div>
-    <figure class="banner"><img src="photos/group-forest.jpg" alt="The group walking down a forest path lined with ferns" style="object-position:center 55%"></figure>
-    <div class="grid4">
-      <div class="card"><span class="num">01</span><h3>Join the community</h3><p>Sign up to Han's Hike Club on CLIQ. It's free and takes a minute.</p></div>
-      <div class="card"><span class="num">02</span><h3>Pick a hike</h3><p>See every upcoming hike, collab edition and retreat in one place.</p></div>
-      <div class="card"><span class="num">03</span><h3>Book and pay</h3><p>Pay securely by card through Stripe. Hikes are from £10 plus a 20p booking fee.</p></div>
-      <div class="card"><span class="num">04</span><h3>Join the event chat</h3><p>Once you've booked, you're in that hike's chat for meeting points, carpools and pub orders.</p></div>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
-      <a class="btn way" data-cfg-href="cliq" href="#">Join the CLIQ Community</a>
-      <a class="btn ghost" href="#hikes">See upcoming hikes</a>
-    </div>
-    <p style="margin-top:16px;color:var(--muted)">The WhatsApp Community stays for Announcements and the general chat. <a href="#community">How the two fit together</a>.</p>
   </section>
 
   <!-- OUT OF OFFICE -->
@@ -1051,7 +1045,7 @@ function renderShop(){
 }
 
 /* ---------- routing ---------- */
-const VIEWS = ["home","hikes","retreats","past","perks","shop","community","cliq","out-of-office","dartmoor-retreat","how","say","hans-tools"];
+const VIEWS = ["home","hikes","retreats","past","perks","shop","community","out-of-office","dartmoor-retreat","how","say","hans-tools"];
 function route(){
   let v = (location.hash||"#home").slice(1);
   if(!VIEWS.includes(v)) v="home";
