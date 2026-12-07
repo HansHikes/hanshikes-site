@@ -64,6 +64,21 @@
 .with-logo img{width:48px;height:48px;border-radius:12px;flex:none}
 .with-logo-sm{display:inline-flex;align-items:center;gap:8px}
 .with-logo-sm img{width:22px;height:22px;border-radius:6px}
+.ways{margin-bottom:56px}
+.ways-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.way-card{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s}
+.way-card:hover{transform:translateY(-2px);border-color:var(--moss)}
+.way-card img{width:100%;height:170px;object-fit:cover;display:block}
+.way-card > div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.way-card p{font-size:15px;color:var(--muted)}
+.way-card .go{font-weight:700;font-size:15px;color:var(--moss);margin-top:auto}
+.ambassador-note{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:#1F3328;color:#EEF0E7;border-radius:14px;padding:22px 24px}
+.ambassador-note .kind{color:#E9B200}
+.ambassador-note h3{color:#EEF0E7;margin:6px 0}
+.ambassador-note p{color:#D6DCD2;max-width:70ch}
+@media (max-width:980px){.ways-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ways-grid{grid-template-columns:1fr}.ambassador-note{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.way-card{transition:none}.way-card:hover{transform:none}}
 .trail-gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:40px}
 .trail-gallery img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
 .trail-gallery img:nth-child(1){grid-row:span 2}
@@ -293,7 +308,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <div>
       <h1 class="hero-logo"><img src="logo.png" alt="Han's Hike Club" width="270" height="174"></h1>
       <p class="tagline">Connection over crowd</p>
-      <p class="lede">Small, friendly monthly hikes around the UK. Twenty people, long chatty walks, a village pub at the end, and minimal screen time.</p>
+      <p class="lede">Small, friendly hikes that bring people together in nature: monthly group hikes, four retreats a year, team days Out of Office, and ambassador-led hikes across the UK.</p>
       <div class="ctas">
         <a class="btn way" href="#hikes">See upcoming hikes</a>
         <a class="btn ghost" data-cfg-href="whatsapp" href="#community">Join the WhatsApp Community</a>
@@ -314,10 +329,29 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- HOME / HIKES -->
   <section class="view" id="v-hikes" data-views="home hikes">
+    <div class="ways" data-only="home">
+      <div class="mark">Four ways to hike with us</div>
+      <h2 style="margin-bottom:20px">More than a monthly hike</h2>
+      <div class="ways-grid">
+        <a class="way-card" href="#hikes-list"><img src="photos/ferns.jpg" alt="" loading="lazy"><div><span class="kind">Every month</span><h3>Monthly hikes</h3><p>Twenty people, long chatty walks and a village pub at the end. From £10.</p><span class="go">See upcoming hikes &rarr;</span></div></a>
+        <a class="way-card" href="#retreats"><img src="photos/snowdon-1.jpg" alt="" loading="lazy" style="object-position:center 60%"><div><span class="kind">4 a year</span><h3>Retreats</h3><p>Weekends away with a small group, from Snowdon and Dartmoor to our first trip abroad in the Tatra Mountains.</p><span class="go">See retreats &rarr;</span></div></a>
+        <a class="way-card" href="#out-of-office"><img src="photos/group-forest.jpg" alt="" loading="lazy"><div><span class="kind">For teams</span><h3>Out of Office</h3><p>Hosted hike days for office and remote teams. We sort the route, the pub and the risk assessments.</p><span class="go">Plan a team day &rarr;</span></div></a>
+        <a class="way-card" href="#ambassadors"><img src="photos/snowdon-2.jpg" alt="" loading="lazy"><div><span class="kind">Across the UK</span><h3>Ambassador hikes</h3><p>Hike Club beyond London, led by trusted members in their own patch, with Han planning the route and the pub.</p><span class="go">Find out more &rarr;</span></div></a>
+      </div>
+      <div class="ambassador-note" id="ambassadors">
+        <div>
+          <span class="kind">Ambassador programme · starting 2027</span>
+          <h3>Bring Hike Club to where you live</h3>
+          <p>Ambassadors are long-time members who lead a small hike for their local area every couple of months. Same idea: twenty people, a soft hike and a pub at the end. Han plans the route, handles guest messages and books the pub, so you can focus on the people.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn way" href="#say" data-tab="collab">I'd like to be an ambassador</a></div>
+      </div>
+    </div>
+
     <div class="head">
       <div>
         <div class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.5" fill="var(--waymark)"/><path d="M4.5 9.5h7L9 7M11.5 9.5 9 12" stroke="#1A1A10" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Coming up</div>
-        <h2>Upcoming hikes</h2>
+        <h2 id="hikes-list">Upcoming hikes</h2>
         <p>Details always land in WhatsApp Announcements first. Book your place on CLIQ and you'll join that hike's chat there, so you only get the info you need.</p>
       </div>
       <a class="btn small ghost" data-cfg-href="cliq" href="#">Book on CLIQ</a>
@@ -1048,13 +1082,16 @@ function renderShop(){
 const VIEWS = ["home","hikes","retreats","past","perks","shop","community","out-of-office","dartmoor-retreat","how","say","hans-tools"];
 function route(){
   let v = (location.hash||"#home").slice(1);
+  let anchor=null;
+  if(v==="hikes-list"||v==="ambassadors"){anchor=v; v="home";}
   if(!VIEWS.includes(v)) v="home";
   if(v==="hans-tools" && !isOwner) v="home";
   $$(".view").forEach(s=>s.classList.toggle("on", s.dataset.views.split(" ").includes(v)));
   $$("[data-only]").forEach(el=>el.hidden = el.dataset.only!==v);
   $$("#nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v || (v==="home"&&a.getAttribute("href")==="#hikes")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $("#hero").hidden = v!=="home";
-  if(v!=="home") window.scrollTo({top:0});
+  if(anchor){ setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({block:"start"}),0); }
+  else if(v!=="home") window.scrollTo({top:0});
 }
 addEventListener("hashchange",route);
 
