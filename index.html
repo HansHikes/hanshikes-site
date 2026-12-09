@@ -111,6 +111,24 @@
 .ooo-hero .mark{color:#E9B200}
 .ooo-hero p{margin-top:12px;font-size:18px;color:#DDE3D8}
 .ooo-section{margin-top:54px}
+.ooo-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px}
+.ooo-facts>div{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:2px}
+.ooo-facts b{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.ooo-facts span{font-size:14px;color:var(--muted)}
+.ooo-tabs{position:sticky;top:72px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:48px 0 0;padding:12px 0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px)}
+.ooo-tab{font:700 15px var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+.ooo-tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ooo-panel{margin-top:22px}
+@media (max-width:820px){.ooo-tabs{position:static;flex-wrap:nowrap;overflow-x:auto;margin-top:36px;-webkit-overflow-scrolling:touch}.ooo-tab{flex:none}}
+.ooo-panel>h3,.ooo-panel h3.sub{font-size:30px;margin-bottom:14px}
+.lead-muted{color:var(--muted);margin:-6px 0 16px}
+.ticklist{margin:0;padding-left:20px;display:grid;gap:8px}
+.table-wrap{overflow-x:auto}
+table.cancel{border-collapse:collapse;width:100%;max-width:760px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.cancel th,table.cancel td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}
+table.cancel th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--moss)}
+table.cancel tr:last-child td{border-bottom:0}
+
 .ooo-section > h3{font-size:30px;margin-bottom:18px}
 .num{font-family:var(--display);font-weight:800;color:var(--waymark);font-size:15px;letter-spacing:.06em}
 .price-card{background:var(--ink);color:var(--paper);border-radius:14px;padding:26px;display:grid;gap:10px}
@@ -581,98 +599,110 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       </div>
     </div>
 
-    <div class="split">
+    <div class="ooo-facts">
+      <div><b>£85</b><span>per person, lunch included</span></div>
+      <div><b>10 to 30</b><span>people per team</span></div>
+      <div><b>7 to 10 km</b><span>10am to 5pm, about an hour from London</span></div>
+      <div><b>662</b><span>people led on the hill since 2024</span></div>
+    </div>
+
+    <div class="split" style="margin-top:40px">
       <div style="display:grid;gap:14px">
         <h3 style="font-size:30px">Everyone leaves feeling seen, heard and connected</h3>
-        <p>Out of the office, without job titles, screens or meeting agendas, people show up as themselves. Colleagues get to know the person behind the Slack name: their stories, their humour, what they care about.</p>
-        <p>Small groups, unhurried routes and easy conversation. Connection over crowd, and no forced icebreakers.</p>
+        <p>Out of the office, without job titles, screens or meeting agendas, people show up as themselves. We agree your goals before the day, then I weave short, light-touch activities into the walk to help your team get there. Connection over crowd, and no forced icebreakers.</p>
       </div>
-      <blockquote class="quote" style="margin:0">Han hosted 25 of our community on the Lullingstone Circular, and it was seamless from start to finish: a direct train from Waterloo, a beautiful 10 km route, and a litter pick along the way. People came away feeling connected and recharged.<cite>Charlie Rogers, Founder, Undefinable Life Design</cite></blockquote>
+      <blockquote class="quote" style="margin:0">It was so valuable to get our whole team out in nature together. The walk was incredibly well planned, travel and food planned and coordinated for us, and all the little surprise activities and gifts were wonderful touches.<cite>Zak &amp; James, Co-Founders, Kitt Medical</cite></blockquote>
     </div>
 
-    <div class="ooo-section">
-      <h3>Why teams book us</h3>
+    <nav class="ooo-tabs" role="tablist" aria-label="About Out of Office">
+      <button class="ooo-tab on" role="tab" aria-selected="true" data-otp="goals">Why it works</button>
+      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="pricing">Pricing &amp; what's included</button>
+      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="day">A sample day</button>
+      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="addons">Add-ons</button>
+      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="portal">Your team portal</button>
+      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="booking">Booking &amp; terms</button>
+      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="faqs">FAQs</button>
+    </nav>
+
+    <div class="ooo-panel" data-otpanel="goals">
+      <h3>What's your goal?</h3>
+      <p class="lead-muted">Pick the one or two that matter most and we'll shape the route, pace and activities around them.</p>
       <div class="grid4">
-        <div class="card"><span class="num">01</span><h3>Zero admin for HR</h3><p>Route, travel, timings, pub pre-orders and risk assessments are all handled for you.</p></div>
-        <div class="card"><span class="num">02</span><h3>Team building that works</h3><p>Walking side by side builds trust, breaks down silos and connects colleagues across teams.</p></div>
-        <div class="card"><span class="num">03</span><h3>Employee wellbeing</h3><p>Green space and a screen-free day to reset and recharge, within easy reach of London.</p></div>
-        <div class="card"><span class="num">04</span><h3>Inclusive for everyone</h3><p>Routes tailored to your team's abilities, with shorter options built in, so everyone can take part.</p></div>
+        <div class="card"><span class="num">01</span><h3>Team cohesion</h3><p>Rotating walking partners and walk-and-talk cards, so everyone has spoken to someone new by lunch.</p></div>
+        <div class="card"><span class="num">02</span><h3>Wellbeing</h3><p>A screen-free reset in green space, with an optional sound bath or qi gong to properly switch off.</p></div>
+        <div class="card"><span class="num">03</span><h3>Engagement &amp; retention</h3><p>A thank-you that builds belonging: handwritten notes, a treat at the top and positive gossip cards.</p></div>
+        <div class="card"><span class="num">04</span><h3>Culture &amp; values</h3><p>Space for reflection and open conversation, plus a litter pick and a gift to The Wildlife Trusts.</p></div>
       </div>
-    </div>
-
-    <div class="ooo-section">
-      <h3>Too much screen, not enough sky</h3>
+      <h3 style="margin-top:34px">Too much screen, not enough sky</h3>
       <div class="split">
         <div style="display:grid;gap:10px">
-          <span class="kind">The problem</span>
           <div class="stat"><b>40%</b><span>of UK office workers have felt lonely at work, despite being surrounded by colleagues</span></div>
-          <div class="stat"><b>7h 24m</b><span>a day the average Brit spends on screens, from phones and laptops to the TV</span></div>
-          <div class="stat"><b>83%</b><span>of UK office workers worry they spend too much of their life indoors</span></div>
+          <div class="stat"><b>7h 24m</b><span>a day the average Brit spends on screens</span></div>
         </div>
         <div style="display:grid;gap:10px">
-          <span class="kind">What helps</span>
           <div class="stat good"><b>120 min</b><span>a week in nature is linked to better health and wellbeing</span></div>
           <div class="stat good"><b>60%</b><span>average boost in creative thinking while walking, compared with sitting</span></div>
-          <div class="stat good"><b>49%</b><span>of UK office workers would be more likely to stay in a job that gave time off for nature or volunteering</span></div>
         </div>
       </div>
-      <p style="margin-top:14px;font-size:13.5px;color:var(--muted)">Sources: Kahoot! Workplace Culture and Connection Report 2026 (survey of 2,000 UK office workers) · IPA TouchPoints 2026 · Ecotone survey of 2,000 UK office workers, 2026 · White et al., Scientific Reports, 2019 · Oppezzo and Schwartz, Stanford University, 2014.</p>
+      <p style="margin-top:12px;font-size:13.5px;color:var(--muted)">Sources: Kahoot! Workplace Culture and Connection Report 2026 · IPA TouchPoints 2026 · White et al., Scientific Reports, 2019 · Oppezzo and Schwartz, Stanford University, 2014.</p>
     </div>
 
-    <div class="ooo-section split">
-      <div class="price-card">
-        <span class="kind" style="color:#E9B200">Full Day Hike</span>
-        <div class="big">£65 <small>per person</small></div>
-        <p>10am to 5pm · 7 to 10 km. A guided countryside hike with a coffee stop, a booked pub lunch and a slower afternoon, so there's real time to talk.</p>
-        <p style="color:#B9C4B8;font-size:15px">Minimum fee £850. Weekday and weekend dates. Food and drink are paid on the day or added to your invoice at cost.</p>
+    <div class="ooo-panel" data-otpanel="pricing" hidden>
+      <div class="split">
+        <div class="price-card">
+          <span class="kind" style="color:#E9B200">Full Day Hike</span>
+          <div class="big">£85 <small>per person</small></div>
+          <p>10am to 5pm · 7 to 10 km. A guided countryside hike with your pub lunch included. Everyone gets a handwritten welcome card, a pair of Han's Hike Club socks, a flapjack at the top, and goes home with wildflower seeds to plant.</p>
+          <p style="color:#B9C4B8;font-size:15px">Minimum fee £850. Weekday and weekend dates. Drinks are paid by you.</p>
+        </div>
+        <div class="tiers">
+          <div class="tier"><b>Up to 10</b><span>Small team: a cosy, private group. The £850 minimum fee applies.</span></div>
+          <div class="tier"><b>11 to 20</b><span>One group: one walking group hosted by Han, at the per-person price.</span></div>
+          <div class="tier"><b>21 to 30</b><span>Department: two hosted groups with staggered starts, meeting in a private space for lunch.</span></div>
+          <p style="color:var(--muted);font-size:15px">Bigger than 30? Just ask. Based in London: teams more than 120 miles away pay extra travel costs.</p>
+        </div>
       </div>
-      <div class="tiers">
-        <div class="tier"><b>Up to 13</b><span>Small team: a cosy, private group. The £850 minimum fee applies.</span></div>
-        <div class="tier"><b>14 to 20</b><span>One group: one walking group hosted by Han, at the per-person price.</span></div>
-        <div class="tier"><b>21 to 40</b><span>Department: two hosted groups with staggered starts, meeting in a private space for lunch.</span></div>
-        <p style="color:var(--muted);font-size:15px">Every walking group stays at 20 people or fewer, so villages and pubs are never overwhelmed.</p>
-      </div>
-    </div>
-
-    <div class="ooo-section split">
-      <div>
-        <h3 style="font-size:30px;margin-bottom:18px">What's included</h3>
-        <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
-          <li>A route chosen for your team, with a shorter option built in</li>
-          <li>A pre-hike call, plus a joining pack covering travel, kit and timings</li>
-          <li>Toilet and coffee stops, and a booked, pre-ordered pub lunch</li>
-          <li>Hosting by Han, with light, optional conversation prompts</li>
-          <li>A written risk assessment for every route, weather monitoring and a first aid kit</li>
-          <li>A follow-up with the route to walk again, shared with your team</li>
-        </ul>
-      </div>
-      <div>
-        <h3 style="font-size:30px;margin-bottom:6px">A sample day</h3>
-        <p style="color:var(--muted);margin-bottom:14px">Shere and the North Downs, Surrey Hills · about 9 km and 4 hours including stops</p>
-        <div class="timeline">
-          <div><b>08:20</b><span>Train from London Paddington, changing at Reading (or private coach)</span></div>
-          <div><b>10:00</b><span>Meet at The Gomshall Mill: welcome, route briefing, coffee and toilet stop</span></div>
-          <div><b>11:15</b><span>Shere village stop and a wander round the local woodwork shop</span></div>
-          <div><b>12:00</b><span>Up onto the North Downs for the views</span></div>
-          <div><b>14:30</b><span>Finish and pub lunch at The Gomshall Mill</span></div>
-          <div><b>16:30</b><span>Head home</span></div>
+      <div class="split" style="margin-top:30px">
+        <div>
+          <h3>What's included</h3>
+          <ul class="ticklist">
+            <li>A route chosen for your team, with a shorter option built in</li>
+            <li>A planning call with your organiser to agree goals, timings and logistics</li>
+            <li>A private team portal with every detail in one place</li>
+            <li>Coffee and toilet stops, and a booked pub lunch</li>
+            <li>Hosting by Han, with short activities built around your goals</li>
+            <li>A written risk assessment, weather monitoring and a first aid kit</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Little human touches</h3>
+          <div class="touches">
+            <div><b>Walk-and-talk cards</b>Gentle prompts so people swap walking partners.</div>
+            <div><b>Positive gossip cards</b>Kind words about a colleague, shared at lunch.</div>
+            <div><b>A treat at the top</b>Shared at the best viewpoint of the day.</div>
+            <div><b>A thank-you card</b>With a hand-drawn sketch of the route.</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="ooo-section">
-      <h3>Little human touches</h3>
-      <div class="touches">
-        <div><b>A handwritten welcome note</b>Waiting for each person at the start.</div>
-        <div><b>Walk-and-talk cards</b>Gentle prompts so people swap walking partners.</div>
-        <div><b>Positive gossip cards</b>Kind words about a colleague, shared at lunch.</div>
-        <div><b>A treat at the top</b>Shared at the best viewpoint of the day.</div>
-        <div><b>Wildflower seeds</b>Something to grow from today.</div>
-        <div><b>A thank-you card</b>With a hand-drawn sketch of the route.</div>
+    <div class="ooo-panel" data-otpanel="day" hidden>
+      <h3>How the day runs</h3>
+      <p class="lead-muted">Sample day: Shere and the North Downs, Surrey Hills · about 9 km and roughly 2 hours on foot</p>
+      <div class="timeline" style="max-width:760px">
+        <div><b>08:20</b><span>Train from London (or a private coach)</span></div>
+        <div><b>10:00</b><span>Meet at the station: welcome, coffee and route briefing</span></div>
+        <div><b>10:30</b><span>Set off in pairs with a prompt card linked to your company goals</span></div>
+        <div><b>11:15</b><span>Shere village stop and a wander round the local woodwork shop</span></div>
+        <div><b>12:00</b><span>Up onto the North Downs: a short reflection at the viewpoint, and a treat at the top</span></div>
+        <div><b>13:30</b><span>Pub lunch at The Gomshall Mill, with positive gossip cards</span></div>
+        <div><b>15:30</b><span>Closing circle: one thing each person takes back to work</span></div>
+        <div><b>17:00</b><span>Head home</span></div>
       </div>
+      <p style="margin-top:12px;color:var(--muted)">Goal activities are quick, around 5 minutes, then we keep walking.</p>
     </div>
 
-    <div class="ooo-section">
+    <div class="ooo-panel" data-otpanel="addons" hidden>
       <h3>Make the day your own</h3>
       <div class="grid4">
         <div class="card"><span class="kind">From £20 pp</span><h3>Sound bath</h3><p>A practitioner leads a deeply relaxing session before or after the walk.</p></div>
@@ -680,35 +710,60 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         <div class="card"><span class="kind">From £40 pp</span><h3>Guided foraging</h3><p>From August to October, a local forager joins to find and taste wild food.</p></div>
         <div class="card"><span class="kind">From £400</span><h3>Professional photography</h3><p>A full photo set from the day for your internal comms.</p></div>
       </div>
-      <p style="margin-top:14px;color:var(--muted)">Travel sorted too: we can arrange a private coach from your office or book your team's train tickets, quoted on request. Prices are confirmed in your quote, as they depend on group size, location and date.</p>
+      <p style="margin-top:14px;color:var(--muted)"><b style="color:var(--ink)">Travel sorted too.</b> We book train tickets from the station that suits most of your team, with simple directions for everyone else on your portal. A private coach is also available, quoted on request. Prices are confirmed in your quote, as they depend on group size, location and date.</p>
     </div>
 
-    <div class="ooo-section">
-      <h3>Booking in four steps</h3>
+    <div class="ooo-panel" data-otpanel="portal" hidden>
+      <h3>Everything in one place</h3>
+      <div class="grid4">
+        <div class="card"><h3>One link for the whole team</h3><p>Route, meeting point, travel, kit list and timings, all on your own password-protected company page.</p></div>
+        <div class="card"><h3>Always up to date</h3><p>Kept live until 12 hours before the hike, so nobody works from an old email.</p></div>
+        <div class="card"><h3>Details go straight to Han</h3><p>Everyone shares dietary and medical needs, an emergency contact and travel plans, and can message Han directly, so your organiser doesn't have to field it all.</p></div>
+        <div class="card"><h3>Photos after the day</h3><p>With photography booked, the photos appear on the same portal, ready to download.</p></div>
+      </div>
+      <div class="terms" style="margin-top:18px"><p><b>Have a look around.</b> Open our <a href="out-of-office/your-company/" target="_blank" rel="noopener">example team portal</a> with the password <b>outofoffice</b>.</p></div>
+    </div>
+
+    <div class="ooo-panel" data-otpanel="booking" hidden>
+      <h3>Four simple steps</h3>
       <div class="grid4">
         <div class="card"><span class="num">01</span><h3>Enquire</h3><p>Share dates, team size, fitness range and what you'd like the day to achieve.</p></div>
         <div class="card"><span class="num">02</span><h3>Quote</h3><p>A proposed route, itinerary and itemised quote within 3 working days.</p></div>
-        <div class="card"><span class="num">03</span><h3>Confirm</h3><p>A 25% deposit secures your date. The balance is due 14 days before.</p></div>
+        <div class="card"><span class="num">03</span><h3>Confirm</h3><p>A 50% deposit secures your date. The balance is due 14 days before.</p></div>
         <div class="card"><span class="num">04</span><h3>Final numbers</h3><p>Confirm numbers and dietary needs 10 days before. Up to 10% fewer at no charge.</p></div>
       </div>
+      <h3 style="margin-top:30px">If you need to cancel</h3>
+      <div class="table-wrap">
+        <table class="cancel">
+          <thead><tr><th>When you cancel</th><th>Refund</th><th>Or credit</th></tr></thead>
+          <tbody>
+            <tr><td>Within 48 hours of booking</td><td>Full refund</td><td>–</td></tr>
+            <tr><td>After that, up to 15 days before</td><td>50% refund</td><td>Full credit</td></tr>
+            <tr><td>14 days to 48 hours before</td><td>30% refund</td><td>50% credit</td></tr>
+            <tr><td>Less than 48 hours before</td><td>No refund</td><td>40% credit</td></tr>
+            <tr><td>No-show</td><td>No refund</td><td>No credit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted)">Refunds are a percentage of the total paid. Credit can be used towards a new date.</p>
       <div class="terms" style="margin-top:18px">
-        <p><b>Cancellation:</b> the 25% deposit is non-refundable, and cancelling within 14 days is charged in full, though we'll always try to move your date instead.</p>
         <p><b>Weather:</b> we walk in most weather and adjust the route if needed. If it's unsafe, we reschedule at no extra cost.</p>
-        <p><b>Leave it better (optional):</b> instead of a tip, we invite teams to give 5% of their booking to The Wildlife Trusts, who care for the land we walk on. Donations go straight to the charity.</p>
+        <p><b>Leave it better (optional):</b> instead of a tip, we invite teams to give 5% of their booking to The Wildlife Trusts, who care for the land we walk on.</p>
         <p><b>Dogs are welcome:</b> well-behaved pups only, on a lead near livestock, and their humans bring the poo bags.</p>
+        <p><b>Please note:</b> attendees should be able to walk the stated distance, with suitable footwear and a waterproof layer. The kit list is on your team portal.</p>
       </div>
     </div>
 
-    <div class="ooo-section">
+    <div class="ooo-panel" data-otpanel="faqs" hidden>
       <h3>Good questions</h3>
       <div style="display:grid;gap:10px;max-width:820px">
         <details class="faq"><summary>How fit does my team need to be?</summary><p>Not very. We choose a route for your group's fitness, with a shorter option built in that we can switch to on the day. As long as your team can walk for at least 3 hours, they're good to go.</p></details>
-        <details class="faq"><summary>What if it rains?</summary><p>We walk in most weather and adjust the route if needed. If conditions are unsafe, we reschedule at no extra cost.</p></details>
-        <details class="faq"><summary>What should people wear and bring?</summary><p>Comfortable footwear with grip and a waterproof layer. Everyone gets a joining pack with a full kit list.</p></details>
-        <details class="faq"><summary>How far from London are the routes?</summary><p>Usually around an hour to an hour and a half by train.</p></details>
+        <details class="faq"><summary>What if it rains?</summary><p>We walk in most weather. Our first corporate hike was a soggy one and the team still loved it. Your portal shares the forecast and kit tips, we adjust the route if needed, and if it's unsafe we reschedule for free.</p></details>
+        <details class="faq"><summary>What should people wear and bring?</summary><p>Comfortable footwear with grip and a waterproof layer. The full kit list is on your team portal. Layer it up!</p></details>
+        <details class="faq"><summary>How far from London are the routes?</summary><p>Usually an hour to an hour and a half by train. We're based in London, and teams more than 120 miles away pay extra travel costs.</p></details>
         <details class="faq"><summary>Can you cater for dietary needs?</summary><p>Yes. We pre-order lunch with the pub, so just share dietary needs 10 days before the hike.</p></details>
         <details class="faq"><summary>Our team is fully remote. Does that work?</summary><p>Perfectly. Everyone meets at the start point, and it's often the first time people meet in person.</p></details>
-        <details class="faq"><summary>What's included in the price?</summary><p>Planning, hosting, the route, pub booking and pre-order management, the joining pack and all the little touches. Food, drink and travel are extra.</p></details>
+        <details class="faq"><summary>What's included in the price?</summary><p>Planning, hosting, the route, your pub lunch, the team portal and all the little touches. Drinks and travel are extra.</p></details>
         <details class="faq"><summary>Are you insured?</summary><p>Yes. Han's Hike Club Ltd is a registered company with public liability insurance, and every hike has its own written risk assessment.</p></details>
       </div>
     </div>
@@ -716,8 +771,8 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <div class="ooo-section split" id="enquire">
       <div style="display:grid;gap:14px">
         <h3 style="font-size:30px">Let's plan your day</h3>
-        <p>Share your dates and team size, and I'll come back with a route, itinerary and quote within 3 working days.</p>
-        <p>Prefer email? <a data-cfg-href="mailto" href="#"><span data-cfg-text="email"></span></a></p>
+        <p>I'm Hannah, a community builder who has spent years bringing people together, from film sets and premieres to a social-impact community across 14 UK cities. I plan everything, so a founder or office manager can book in one call.</p>
+        <p>Share your dates and team size, and I'll come back with a route, itinerary and quote within 3 working days. Prefer email? <a data-cfg-href="mailto" href="#"><span data-cfg-text="email"></span></a></p>
         <p style="font-family:var(--hand);font-size:28px;color:var(--moss)">See you on the hill, Han x</p>
         <figure style="margin:0;height:300px"><img class="photo" src="photos/han-tree.jpg" alt="Han looking up at a giant tree" loading="lazy" style="object-position:center 30%"></figure>
       </div>
@@ -725,11 +780,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         <div class="row2">
           <label for="co-org">Company<input id="co-org" name="where" required autocomplete="organization"></label>
           <label for="co-size">Team size
-            <select id="co-size" name="kind"><option>Up to 13</option><option>14 to 20</option><option>21 to 40</option><option>More than 40</option><option>Not sure yet</option></select>
+            <select id="co-size" name="kind"><option>Up to 10</option><option>11 to 20</option><option>21 to 30</option><option>More than 30</option><option>Not sure yet</option></select>
           </label>
         </div>
         <label for="co-dates">Preferred dates <small>A few options helps</small><input id="co-dates" name="link" placeholder="e.g. a Thursday in late April"></label>
-        <label for="co-msg">What would you like the day to achieve? <small>Fitness range, add-ons, anything else</small><textarea id="co-msg" name="message" required></textarea></label>
+        <label for="co-msg">What would you like the day to achieve? <small>Your goals, fitness range, add-ons, anything else</small><textarea id="co-msg" name="message" required></textarea></label>
         <div class="row2">
           <label for="co-name">Your name<input id="co-name" name="name" required autocomplete="name"></label>
           <label for="co-email">Work email<input id="co-email" name="contact" type="email" required autocomplete="email"></label>
@@ -1342,6 +1397,7 @@ F("hikeForm").addEventListener("submit",async e=>{
   renderHikes(); fillForm(null); await saveHikes("Saved. It's live on the site.");
 });
 
+document.addEventListener("click",e=>{const b=e.target.closest(".ooo-tab"); if(!b) return; $$(".ooo-tab").forEach(x=>{const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on);}); $$(".ooo-panel").forEach(p=>p.hidden=p.dataset.otpanel!==b.dataset.otp); const t=$(".ooo-tabs"); if(t.getBoundingClientRect().top<80) t.scrollIntoView({block:"start"});});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]"); if(!a) return; e.preventDefault(); const t=document.getElementById(a.dataset.jump); if(t){t.scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(()=>t.querySelector("input,select,textarea")?.focus({preventScroll:true}),400);}});
 
 /* ---------- boot ---------- */
