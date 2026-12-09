@@ -227,6 +227,7 @@ main{padding:46px 0 70px}
 .retreat .stamp small{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 
 /* Shop */
+.perk-logo{margin:4px 0 2px}.perk-logo img{height:44px;width:auto;max-width:100%;display:block}
 .perk-brand{background:var(--bt);border-color:color-mix(in srgb,var(--b) 30%,transparent);padding-top:0;overflow:hidden}
 .perk-band{background:var(--b);color:#fff;margin:0 -24px 6px;padding:22px 24px;display:flex;align-items:center;min-height:84px}
 .perk-band span{font-size:28px;font-weight:700;letter-spacing:.01em}
@@ -998,7 +999,7 @@ const DEFAULT_HIKES = [
   {id:"jan27",kind:"hike",title:"HHC | Qi Gong & Breathwork Edition",collab:"Common Nature",date:"2027-01-16",place:"Location TBC",status:"open",price:"From £10 + 20p fee",book:"https://hans-hike-club.thecliq.app/hans-hike-club-common-nature",note:"Start the year with a hike, qi gong and breathwork, together with Common Nature. Twenty places."},
   {id:"feb27",kind:"hike",title:"HHC | Bday & Sauna Edition",date:"2027-02-20",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"Come and celebrate Han's birthday on the trail, then warm up in a sauna at the end."},
   {id:"mar27",kind:"hike",title:"HHC | The Parent Edition",date:"2027-03-14",place:"Rickmansworth",status:"soon",price:"£10 + 20p fee",note:"Bring your mum, dad or a parent figure along for a walk and a good chat."},
-  {id:"apr27",kind:"hike",title:"HHC | Sound Bath Edition",collab:"Alune",date:"2027-04-11",place:"Guildford",status:"soon",price:"From £10 + 20p fee",note:"A hike that slows right down with a sound bath from Alune."},
+  {id:"apr27",kind:"hike",title:"HHC | Sound Bath Edition",collab:"Alune",date:"2027-04-11",place:"Guildford",status:"soon",price:"£15 + 20p fee",note:"A hike that slows right down with a sound bath from Alune."},
   {id:"dartmoor27",kind:"retreat",title:"Dartmoor Retreat 2027",date:"2027-04-30",label:"30 Apr – 3 May 2027",place:"Dartmoor National Park",status:"open",spots:"2 more spots left",logo:"photos/dartmoor-logo.jpg",details:"#dartmoor-retreat",note:"Mixed gender retreat. A May Bank Holiday weekend with a whole farm to ourselves, two big Dartmoor hikes and long evenings together."},
   {id:"girls27",kind:"retreat",title:"Women's Only Retreat 2027",date:"2027-09-30",label:"2027 · dates TBC",place:"Location TBC",status:"soon",note:"Women's only retreat. Our second, after Snowdon sold out. Tell me where you'd love to go."},
   {id:"tatra27",kind:"retreat",title:"Tatra Mountains Retreat 2027",date:"2027-10-15",label:"October 2027",place:"Tatra Mountains, Slovakia",status:"soon",note:"Our first abroad retreat: big mountains, alpine lakes and a few days away together. Details to follow."},
@@ -1023,8 +1024,8 @@ const DEFAULT_HIKES = [
 ];
 
 const PERKS = [
-  {brand:"Grace & Green",what:"20% off",detail:"Organic period care.",code:"HANSHIKECLUB",url:"https://graceandgreen.co/",color:"#2F5D50",tint:"#EAF1EC",font:"Georgia, 'Times New Roman', serif"},
-  {brand:"Water-to-Go",what:"15% off",detail:"Filter water bottles, so you can refill from streams and taps on the trail.",code:"hhc15",url:"https://water-to-go.co.uk/",color:"#0A6FA8",tint:"#E6F2F9",font:"var(--body)"},
+  {brand:"Grace & Green",what:"20% off",detail:"Organic period care.",code:"HANSHIKECLUB",url:"https://graceandgreen.co/",logo:"photos/logo-graceandgreen.png"},
+  {brand:"Water-to-Go",what:"15% off",detail:"Filter water bottles, so you can refill from streams and taps on the trail.",code:"hhc15",url:"https://water-to-go.co.uk/",logo:"photos/logo-watertogo.png"},
   {brand:"More on the way",what:"Small outdoor brands",detail:"I'm talking to kind, non-toxic outdoor brands about perks for 2027."}
 ];
 
@@ -1120,7 +1121,7 @@ function renderHikes(){
 }
 
 function renderPerks(){
-  $("#perkList").innerHTML = PERKS.map(p=>p.color?`<article class="card perk-brand" style="--b:${p.color};--bt:${p.tint}"><div class="perk-band">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.brand)} logo">`:`<span style="font-family:${p.font}">${esc(p.brand)}</span>`}</div><span class="price" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--b)">${esc(p.what)}</span><p>${esc(p.detail)}</p><div class="actions"><span class="perk-code">Code: ${esc(p.code)}</span><button class="btn small ghost" type="button" data-code="${esc(p.code)}">Copy code</button></div><div class="actions"><a class="btn small perk-go" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.brand)}</a></div></article>`:`<article class="card"><span class="price" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--moss)">${esc(p.what)}</span><h3>${esc(p.brand)}</h3><p>${esc(p.detail)}</p>${p.code?`<div class="actions"><span style="font:700 16px var(--body);letter-spacing:.06em;padding:9px 14px;border:2px dashed var(--waymark);border-radius:10px">Code: ${esc(p.code)}</span><button class="btn small ghost" type="button" data-code="${esc(p.code)}">Copy code</button></div>`:""}${p.url?`<div class="actions"><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.brand)}</a></div>`:""}</article>`).join("");
+  $("#perkList").innerHTML = PERKS.map(p=>`<article class="card"><span class="price" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--moss)">${esc(p.what)}</span>${p.logo?`<h3 class="perk-logo"><img src="${esc(p.logo)}" alt="${esc(p.brand)}"></h3>`:`<h3>${esc(p.brand)}</h3>`}<p>${esc(p.detail)}</p>${p.code?`<div class="actions"><span style="font:700 16px var(--body);letter-spacing:.06em;padding:9px 14px;border:2px dashed var(--waymark);border-radius:10px">Code: ${esc(p.code)}</span><button class="btn small ghost" type="button" data-code="${esc(p.code)}">Copy code</button></div>`:""}${p.url?`<div class="actions"><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.brand)}</a></div>`:""}</article>`).join("");
   $$("[data-code]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.code);b.textContent="Copied"}catch(e){b.textContent="Copy didn't work"}}));
 }
 
