@@ -227,7 +227,14 @@ main{padding:46px 0 70px}
 .retreat .stamp small{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 
 /* Shop */
+.perk-brand{background:var(--bt);border-color:color-mix(in srgb,var(--b) 30%,transparent);padding-top:0;overflow:hidden}
+.perk-band{background:var(--b);color:#fff;margin:0 -24px 6px;padding:22px 24px;display:flex;align-items:center;min-height:84px}
+.perk-band span{font-size:28px;font-weight:700;letter-spacing:.01em}
+.perk-band img{max-height:48px;max-width:70%;object-fit:contain}
+.perk-code{font:700 16px var(--body);letter-spacing:.06em;padding:9px 14px;border:2px dashed var(--b);border-radius:10px;color:var(--ink)}
+.perk-go{background:var(--b);border-color:var(--b);color:#fff}
 .prod .swatch{aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center}
+.merch-form{display:grid;gap:10px}
 .prod .price{font-family:var(--display);font-weight:800;font-size:22px}
 
 /* Forms */
@@ -240,6 +247,18 @@ label small{font-weight:400;color:var(--muted)}
 input,textarea,select{font:16px var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
 textarea{min-height:120px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q{display:grid;gap:8px}
+.ql{font-weight:700;font-size:15px}.ql small{font-weight:400;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:block;font-weight:400}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font-size:15px}
+.pills input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pills input:focus-visible+span{outline:3px solid var(--waymark);outline-offset:2px}
+.pills.nps span{min-width:40px;text-align:center;padding:8px 0}
+fieldset.fb-set{border:0;padding:16px 0 0;margin:0;display:grid;gap:18px;border-top:1px dashed var(--line)}
+fieldset.fb-set[hidden]{display:none}
+#fb-rest[hidden]{display:none !important}
 .check{display:flex;gap:10px;align-items:center;font-weight:400}
 .check input{width:auto}
 .status{font-size:15px;padding:12px 14px;border-radius:10px;display:none}
@@ -371,7 +390,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <div class="band" data-only="home">
       <div class="card">
         <span class="kind with-logo-sm"><img src="photos/logo-instagram.png" alt="">Instagram</span>
-        <h3>Han's Hike Club, Built with Me</h3>
+        <h3>Han's Hike Club</h3>
         <p>Photos and routes from every hike, plus my 60-day series building the club in public.</p>
         <div class="actions"><a class="btn small" data-cfg-href="instagram" href="#">Follow <span data-cfg-text="instagramHandle"></span></a></div>
       </div>
@@ -379,7 +398,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         <span class="kind with-logo-sm"><img src="photos/logo-alltrails.png" alt="">AllTrails</span>
         <h3>Walk our routes any time</h3>
         <p>Every route we've done is saved on AllTrails, so you can revisit a favourite or try one we did before you joined.</p>
-        <div class="actions"><a class="btn small" data-cfg-href="alltrails2027" href="#">2027 routes</a><a class="btn small ghost" data-cfg-href="alltrails" href="#">2026 routes</a><a class="btn small ghost" data-cfg-href="alltrails2025" href="#">2025 routes</a></div>
+        <div class="actions"><a class="btn small" data-cfg-href="alltrails2027" href="#">2027</a><a class="btn small ghost" data-cfg-href="alltrails" href="#">2026</a><a class="btn small ghost" data-cfg-href="alltrails2025" href="#">2025</a></div>
       </div>
     </div>
       <div class="trail-gallery" data-only="home" aria-label="Photos from our hikes">
@@ -441,7 +460,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <div>
         <div class="mark">Designed by Han</div>
         <h2>Merch</h2>
-        <p>Every design starts as one of my stickers. Small runs only, so tap "Keep me posted" and you'll hear first when a drop opens.</p>
+        <p>Every design starts as one of my stickers. Small runs only, so leave your name and email and you'll hear first when a drop opens.</p>
       </div>
     </div>
     <div class="grid" id="shopList"></div>
@@ -453,7 +472,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <div>
         <div class="mark">Where it all happens</div>
         <h2 class="with-logo"><img src="photos/logo-whatsapp.png" alt="WhatsApp logo">The WhatsApp Community</h2>
-        <p>One place for everything. Members are vetted to keep it a safe, friendly space.</p>
+        <p>One place for everything. Members are vetted by Han to keep it a safe, friendly space.</p>
       </div>
     </div>
     <div class="grid">
@@ -493,7 +512,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       </div>
       <div class="card">
         <img class="brand-logo" src="photos/logo-alltrails.png" alt="AllTrails logo">
-        <div style="display:grid;gap:6px"><h3>AllTrails</h3><p>Every route we've walked, saved and ready to follow.</p><span style="display:flex;gap:14px;flex-wrap:wrap"><a data-cfg-href="alltrails2027" href="#">2027 routes</a><a data-cfg-href="alltrails" href="#">2026 routes</a><a data-cfg-href="alltrails2025" href="#">2025 routes</a></span></div>
+        <div style="display:grid;gap:6px"><h3>AllTrails</h3><p>Every route we've walked, saved and ready to follow.</p><span style="display:flex;gap:14px;flex-wrap:wrap"><a data-cfg-href="alltrails2027" href="#">2027</a><a data-cfg-href="alltrails" href="#">2026</a><a data-cfg-href="alltrails2025" href="#">2025</a></span></div>
       </div>
       <div class="card">
         <img class="brand-logo" src="photos/logo-cliq.png" alt="CLIQ logo">
@@ -761,6 +780,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       </div>
       <div class="tiers">
         <div class="tier"><b>£220</b><span>per person for 3 nights, with the whole farm to ourselves.</span></div>
+        <div class="tier" style="display:grid;grid-template-columns:1fr;gap:6px"><b style="font-size:20px">Food isn't included</b><span>Closer to the time we'll do one organised food shop based on who's coming, and split the cost between us. On the first night we'll head to a local pub, so bring money to pay for your own food and drinks on the night.</span></div>
       </div>
     </div>
 
@@ -817,7 +837,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
     <form class="box" id="f-collab" data-type="collab" hidden>
       <label for="c-kind">What kind of collab?
-        <select id="c-kind" name="kind"><option>A brand or product partnership</option><option>Corporate or team wellbeing hike</option><option>A venue, café or pub</option><option>An introduction to someone</option><option>Something else</option></select>
+        <select id="c-kind" name="kind"><option>A brand or product partnership</option><option>Corporate or team wellbeing hike</option><option>A venue, café or pub</option><option>An introduction to someone</option><option>Ambassador (bring Han's Hike Club to where you live)</option><option>Something else</option></select>
       </label>
       <div class="row2">
         <label for="c-org">Business or person <small>Who is it?</small><input id="c-org" name="where"></label>
@@ -835,16 +855,49 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     </form>
 
     <form class="box" id="f-feedback" data-type="feedback" hidden>
-      <label for="fb-hike">Which hike or retreat? <small>Optional</small><input id="fb-hike" name="where" placeholder="e.g. October Wales retreat"></label>
-      <label for="fb-rate">How was it overall?
-        <select id="fb-rate" name="kind"><option>Loved it</option><option>Really good</option><option>It was OK</option><option>Not for me this time</option></select>
-      </label>
+      <div class="q"><span class="ql">What did you come to?</span><div class="pills"><label><input type="radio" name="kind" value="Monthly hike" required><span>Monthly hike</span></label><label><input type="radio" name="kind" value="Collab hike"><span>Collab hike</span></label><label><input type="radio" name="kind" value="Retreat"><span>Retreat</span></label><label><input type="radio" name="kind" value="Out of Office"><span>Out of Office</span></label></div></div>
+      <div id="fb-rest" hidden style="display:grid;gap:18px">
+      <label for="fb-hike">Which one? <small>Pick from the list or type it in</small><input id="fb-hike" name="where" list="fb-list" placeholder="e.g. Oxshott, December 2026"><datalist id="fb-list"></datalist></label>
+      <div class="q"><span class="ql">How was it overall?</span><div class="pills"><label><input type="radio" name="q:Overall" value="Loved it" required><span>Loved it</span></label><label><input type="radio" name="q:Overall" value="Really good"><span>Really good</span></label><label><input type="radio" name="q:Overall" value="It was OK"><span>It was OK</span></label><label><input type="radio" name="q:Overall" value="Not for me this time"><span>Not for me this time</span></label></div></div>
+
+      <fieldset class="fb-set" data-fb="Monthly hike" disabled hidden>
+      <div class="q"><span class="ql">The route</span><div class="pills"><label><input type="radio" name="q:The route" value="Too easy"><span>Too easy</span></label><label><input type="radio" name="q:The route" value="Just right"><span>Just right</span></label><label><input type="radio" name="q:The route" value="Too tough"><span>Too tough</span></label></div></div>
+      <div class="q"><span class="ql">The pace</span><div class="pills"><label><input type="radio" name="q:The pace" value="Too slow"><span>Too slow</span></label><label><input type="radio" name="q:The pace" value="Just right"><span>Just right</span></label><label><input type="radio" name="q:The pace" value="Too fast"><span>Too fast</span></label></div></div>
+      <div class="q"><span class="ql">Did you get chatting to new people?</span><div class="pills"><label><input type="radio" name="q:Met new people" value="Loads"><span>Loads</span></label><label><input type="radio" name="q:Met new people" value="A few"><span>A few</span></label><label><input type="radio" name="q:Met new people" value="Not really"><span>Not really</span></label></div></div>
+      <div class="q"><span class="ql">Meeting point and lunch spot</span><div class="pills"><label><input type="radio" name="q:Meeting point and lunch" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Meeting point and lunch" value="Good"><span>Good</span></label><label><input type="radio" name="q:Meeting point and lunch" value="OK"><span>OK</span></label><label><input type="radio" name="q:Meeting point and lunch" value="Could be better"><span>Could be better</span></label></div></div>
+      </fieldset>
+      <fieldset class="fb-set" data-fb="Collab hike" disabled hidden>
+      <div class="q"><span class="ql">The guest session <small>e.g. the qi gong or sound bath</small></span><div class="pills"><label><input type="radio" name="q:Guest session" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Guest session" value="Good"><span>Good</span></label><label><input type="radio" name="q:Guest session" value="OK"><span>OK</span></label><label><input type="radio" name="q:Guest session" value="Could be better"><span>Could be better</span></label></div></div>
+      <div class="q"><span class="ql">Balance of hiking and session</span><div class="pills"><label><input type="radio" name="q:Hike / session balance" value="More hiking"><span>More hiking</span></label><label><input type="radio" name="q:Hike / session balance" value="Just right"><span>Just right</span></label><label><input type="radio" name="q:Hike / session balance" value="More session"><span>More session</span></label></div></div>
+      <div class="q"><span class="ql">Did the price feel worth it?</span><div class="pills"><label><input type="radio" name="q:Worth the price" value="Yes"><span>Yes</span></label><label><input type="radio" name="q:Worth the price" value="Mostly"><span>Mostly</span></label><label><input type="radio" name="q:Worth the price" value="Not really"><span>Not really</span></label></div></div>
+      <div class="q"><span class="ql">Would you come to another collab with this host?</span><div class="pills"><label><input type="radio" name="q:Another collab with this host" value="Yes"><span>Yes</span></label><label><input type="radio" name="q:Another collab with this host" value="Maybe"><span>Maybe</span></label><label><input type="radio" name="q:Another collab with this host" value="No"><span>No</span></label></div></div>
+      </fieldset>
+      <fieldset class="fb-set" data-fb="Retreat" disabled hidden>
+      <div class="q"><span class="ql">Where we stayed</span><div class="pills"><label><input type="radio" name="q:Accommodation" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Accommodation" value="Good"><span>Good</span></label><label><input type="radio" name="q:Accommodation" value="OK"><span>OK</span></label><label><input type="radio" name="q:Accommodation" value="Could be better"><span>Could be better</span></label></div></div>
+      <div class="q"><span class="ql">The hikes</span><div class="pills"><label><input type="radio" name="q:Retreat hikes" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Retreat hikes" value="Good"><span>Good</span></label><label><input type="radio" name="q:Retreat hikes" value="OK"><span>OK</span></label><label><input type="radio" name="q:Retreat hikes" value="Could be better"><span>Could be better</span></label></div></div>
+      <div class="q"><span class="ql">Food and evenings together</span><div class="pills"><label><input type="radio" name="q:Food and evenings" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Food and evenings" value="Good"><span>Good</span></label><label><input type="radio" name="q:Food and evenings" value="OK"><span>OK</span></label><label><input type="radio" name="q:Food and evenings" value="Could be better"><span>Could be better</span></label></div></div>
+      <div class="q"><span class="ql">Info and organising before the trip</span><div class="pills"><label><input type="radio" name="q:Info before the trip" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Info before the trip" value="Good"><span>Good</span></label><label><input type="radio" name="q:Info before the trip" value="OK"><span>OK</span></label><label><input type="radio" name="q:Info before the trip" value="Could be better"><span>Could be better</span></label></div></div>
+      <div class="q"><span class="ql">Value for money</span><div class="pills"><label><input type="radio" name="q:Value for money" value="Great"><span>Great</span></label><label><input type="radio" name="q:Value for money" value="Fair"><span>Fair</span></label><label><input type="radio" name="q:Value for money" value="Too pricey"><span>Too pricey</span></label></div></div>
+      <div class="q"><span class="ql">Would you come on another retreat?</span><div class="pills"><label><input type="radio" name="q:Another retreat" value="Yes"><span>Yes</span></label><label><input type="radio" name="q:Another retreat" value="Maybe"><span>Maybe</span></label><label><input type="radio" name="q:Another retreat" value="No"><span>No</span></label></div></div>
+      </fieldset>
+      <fieldset class="fb-set" data-fb="Out of Office" disabled hidden>
+      <label for="fb-co">Your company <small>Optional</small><input id="fb-co" name="q:Company" autocomplete="organization"></label>
+      <div class="q"><span class="ql">Did the day give your team what it needed?</span><div class="pills"><label><input type="radio" name="q:Met team's needs" value="Yes"><span>Yes</span></label><label><input type="radio" name="q:Met team's needs" value="Partly"><span>Partly</span></label><label><input type="radio" name="q:Met team's needs" value="No"><span>No</span></label></div></div>
+      <div class="q"><span class="ql">Hosting on the day</span><div class="pills"><label><input type="radio" name="q:Hosting" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Hosting" value="Good"><span>Good</span></label><label><input type="radio" name="q:Hosting" value="OK"><span>OK</span></label><label><input type="radio" name="q:Hosting" value="Could be better"><span>Could be better</span></label></div></div>
+      <div class="q"><span class="ql">Logistics and timings</span><div class="pills"><label><input type="radio" name="q:Logistics" value="Loved it"><span>Loved it</span></label><label><input type="radio" name="q:Logistics" value="Good"><span>Good</span></label><label><input type="radio" name="q:Logistics" value="OK"><span>OK</span></label><label><input type="radio" name="q:Logistics" value="Could be better"><span>Could be better</span></label></div></div>
+      <div class="q"><span class="ql">Would you book again?</span><div class="pills"><label><input type="radio" name="q:Book again" value="Yes"><span>Yes</span></label><label><input type="radio" name="q:Book again" value="Maybe"><span>Maybe</span></label><label><input type="radio" name="q:Book again" value="No"><span>No</span></label></div></div>
+      <label class="check" for="fb-quote"><input type="checkbox" id="fb-quote" name="q:OK to quote on website" value="Yes"> Han can use a quote from this on the website</label>
+      </fieldset>
+
+      <label for="fb-best">The best bit <small>Optional</small><textarea id="fb-best" name="q:Best bit" style="min-height:80px"></textarea></label>
       <label for="fb-msg">What should I keep, change or try? <small>Honest is helpful</small>
         <textarea id="fb-msg" name="message" required></textarea>
       </label>
+      <div class="q"><span class="ql">How likely are you to recommend us to a friend? <small>0 = not at all, 10 = definitely</small></span><div class="pills nps"><label><input type="radio" name="q:Recommend (0-10)" value="0"><span>0</span></label><label><input type="radio" name="q:Recommend (0-10)" value="1"><span>1</span></label><label><input type="radio" name="q:Recommend (0-10)" value="2"><span>2</span></label><label><input type="radio" name="q:Recommend (0-10)" value="3"><span>3</span></label><label><input type="radio" name="q:Recommend (0-10)" value="4"><span>4</span></label><label><input type="radio" name="q:Recommend (0-10)" value="5"><span>5</span></label><label><input type="radio" name="q:Recommend (0-10)" value="6"><span>6</span></label><label><input type="radio" name="q:Recommend (0-10)" value="7"><span>7</span></label><label><input type="radio" name="q:Recommend (0-10)" value="8"><span>8</span></label><label><input type="radio" name="q:Recommend (0-10)" value="9"><span>9</span></label><label><input type="radio" name="q:Recommend (0-10)" value="10"><span>10</span></label></div></div>
       <label class="check" for="fb-anon"><input type="checkbox" id="fb-anon" name="anon" checked> Send anonymously</label>
       <label for="fb-name" id="fb-name-wrap" hidden>Your name<input id="fb-name" name="name" autocomplete="name"></label>
       <div><button class="btn" type="submit">Send feedback</button></div>
+      </div>
       <div class="status" role="status"></div>
     </form>
   </section>
@@ -916,7 +969,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <a data-cfg-href="cliq" href="#">CLIQ</a>
       <a data-cfg-href="linkedin" href="#">LinkedIn</a>
       <a href="#out-of-office">Corporate hikes</a>
-      <a href="#how">Terms</a>
+      <a href="#how">T&amp;C's</a>
     </nav>
   </div>
 </footer>
@@ -933,7 +986,7 @@ const CONFIG = {
   alltrails2025: "https://www.alltrails.com/en-gb/lists/han-s-hikes-2025-9ee70b7",
   alltrails2027: "https://www.alltrails.com/en-gb/lists/han-s-hikes-2027-cbf9cce",
   whatsapp: "https://chat.whatsapp.com/Lc6syrDiEx76YLq0UqfHuf",
-  linkedin: "https://www.linkedin.com/",
+  linkedin: "https://www.linkedin.com/in/hannahallwright/",
   email: "hello@hanshikes.com",
   mailto: "mailto:hello@hanshikes.com",
   web3formsKey: "e82807cb-123d-48c2-b64e-32f597e30640"
@@ -944,8 +997,8 @@ const DEFAULT_HIKES = [
   {id:"xmas26",kind:"social",title:"Christmas pot luck & HHC awards",date:"2026-12-15",place:"House of Transformation",status:"open",price:"£10pp",note:"Bring a dish to share. The £10 covers the hire. We'll celebrate the year with the first Han's Hike Club awards."},
   {id:"jan27",kind:"hike",title:"HHC | Qi Gong & Breathwork Edition",collab:"Common Nature",date:"2027-01-16",place:"Location TBC",status:"open",price:"From £10 + 20p fee",book:"https://hans-hike-club.thecliq.app/hans-hike-club-common-nature",note:"Start the year with a hike, qi gong and breathwork, together with Common Nature. Twenty places."},
   {id:"feb27",kind:"hike",title:"HHC | Bday & Sauna Edition",date:"2027-02-20",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"Come and celebrate Han's birthday on the trail, then warm up in a sauna at the end."},
-  {id:"mar27",kind:"hike",title:"HHC | The Parent Edition",date:"2027-03-14",place:"Location TBC",status:"soon",price:"£10 + 20p fee",note:"Bring your mum, dad or a parent figure along for a walk and a good chat."},
-  {id:"apr27",kind:"hike",title:"HHC | Sound Bath Edition",collab:"Alune",date:"2027-04-11",place:"Location TBC",status:"soon",price:"From £10 + 20p fee",note:"A hike that slows right down with a sound bath from Alune."},
+  {id:"mar27",kind:"hike",title:"HHC | The Parent Edition",date:"2027-03-14",place:"Rickmansworth",status:"soon",price:"£10 + 20p fee",note:"Bring your mum, dad or a parent figure along for a walk and a good chat."},
+  {id:"apr27",kind:"hike",title:"HHC | Sound Bath Edition",collab:"Alune",date:"2027-04-11",place:"Guildford",status:"soon",price:"From £10 + 20p fee",note:"A hike that slows right down with a sound bath from Alune."},
   {id:"dartmoor27",kind:"retreat",title:"Dartmoor Retreat 2027",date:"2027-04-30",label:"30 Apr – 3 May 2027",place:"Dartmoor National Park",status:"open",spots:"2 more spots left",logo:"photos/dartmoor-logo.jpg",details:"#dartmoor-retreat",note:"Mixed gender retreat. A May Bank Holiday weekend with a whole farm to ourselves, two big Dartmoor hikes and long evenings together."},
   {id:"girls27",kind:"retreat",title:"Women's Only Retreat 2027",date:"2027-09-30",label:"2027 · dates TBC",place:"Location TBC",status:"soon",note:"Women's only retreat. Our second, after Snowdon sold out. Tell me where you'd love to go."},
   {id:"tatra27",kind:"retreat",title:"Tatra Mountains Retreat 2027",date:"2027-10-15",label:"October 2027",place:"Tatra Mountains, Slovakia",status:"soon",note:"Our first abroad retreat: big mountains, alpine lakes and a few days away together. Details to follow."},
@@ -970,16 +1023,15 @@ const DEFAULT_HIKES = [
 ];
 
 const PERKS = [
-  {brand:"Grace & Green",what:"20% off",detail:"Organic period care.",code:"HANSHIKECLUB",url:"https://graceandgreen.co/"},
-  {brand:"Water-to-Go",what:"15% off",detail:"Filter water bottles, so you can refill from streams and taps on the trail.",code:"hhc15",url:"https://water-to-go.co.uk/"},
-  {brand:"Free period kits",what:"On hikes and retreats",detail:"A little kit so nobody gets caught out on the trail, thanks to our partners."},
+  {brand:"Grace & Green",what:"20% off",detail:"Organic period care.",code:"HANSHIKECLUB",url:"https://graceandgreen.co/",color:"#2F5D50",tint:"#EAF1EC",font:"Georgia, 'Times New Roman', serif"},
+  {brand:"Water-to-Go",what:"15% off",detail:"Filter water bottles, so you can refill from streams and taps on the trail.",code:"hhc15",url:"https://water-to-go.co.uk/",color:"#0A6FA8",tint:"#E6F2F9",font:"var(--body)"},
   {brand:"More on the way",what:"Small outdoor brands",detail:"I'm talking to kind, non-toxic outdoor brands about perks for 2027."}
 ];
 
 const MERCH = [
-  {id:"stickers",name:"Sticker pack, designed by Han",status:"Last round sold out · back on sale January 2027",price:"",art:"sticker",photo:"photos/stickers.jpg",photoAlt:"Han's Hike Club stickers scattered on grass: Feral by Choice, Soft Hiking Club, Outsider, Looking for Shrooms and more"},
+  {id:"stickers",name:"Sticker pack, designed by Han",status:"Back on sale 14 Dec 2026",price:"",art:"sticker",photo:"photos/stickers.jpg",photoAlt:"Han's Hike Club stickers scattered on grass: Feral by Choice, Soft Hiking Club, Outsider, Looking for Shrooms and more"},
   {id:"socks",name:"Han's Hike Club hiking socks",status:"Limited first edition · 25 pairs",price:"£15",art:"socks",photo:"photos/socks.jpg",photoAlt:"Green Han's Hike Club socks with the logo embroidered in gold",buy:CONFIG.kofiShop},
-  {id:"tee",name:"Sticker back-print tee",status:"Coming soon",price:"Price TBC",art:"tee",sizes:["XS","S","M","L","XL","XXL"]}
+  {id:"tee",name:"Touch Grass tee",status:"Releasing early 2027",price:"£25",art:"tee",photo:"photos/tee.jpg",photoAlt:"Grey Han's Hike Club tee with a back print: a tree and orange sun, Touch Grass, Boots on, phones off",sizes:["XS","S","M","L","XL","XXL"]}
 ];
 
 /* ---------- helpers ---------- */
@@ -1068,7 +1120,7 @@ function renderHikes(){
 }
 
 function renderPerks(){
-  $("#perkList").innerHTML = PERKS.map(p=>`<article class="card"><span class="price" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--moss)">${esc(p.what)}</span><h3>${esc(p.brand)}</h3><p>${esc(p.detail)}</p>${p.code?`<div class="actions"><span style="font:700 16px var(--body);letter-spacing:.06em;padding:9px 14px;border:2px dashed var(--waymark);border-radius:10px">Code: ${esc(p.code)}</span><button class="btn small ghost" type="button" data-code="${esc(p.code)}">Copy code</button></div>`:""}${p.url?`<div class="actions"><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.brand)}</a></div>`:""}</article>`).join("");
+  $("#perkList").innerHTML = PERKS.map(p=>p.color?`<article class="card perk-brand" style="--b:${p.color};--bt:${p.tint}"><div class="perk-band">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.brand)} logo">`:`<span style="font-family:${p.font}">${esc(p.brand)}</span>`}</div><span class="price" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--b)">${esc(p.what)}</span><p>${esc(p.detail)}</p><div class="actions"><span class="perk-code">Code: ${esc(p.code)}</span><button class="btn small ghost" type="button" data-code="${esc(p.code)}">Copy code</button></div><div class="actions"><a class="btn small perk-go" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.brand)}</a></div></article>`:`<article class="card"><span class="price" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--moss)">${esc(p.what)}</span><h3>${esc(p.brand)}</h3><p>${esc(p.detail)}</p>${p.code?`<div class="actions"><span style="font:700 16px var(--body);letter-spacing:.06em;padding:9px 14px;border:2px dashed var(--waymark);border-radius:10px">Code: ${esc(p.code)}</span><button class="btn small ghost" type="button" data-code="${esc(p.code)}">Copy code</button></div>`:""}${p.url?`<div class="actions"><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.brand)}</a></div>`:""}</article>`).join("");
   $$("[data-code]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.code);b.textContent="Copied"}catch(e){b.textContent="Copy didn't work"}}));
 }
 
@@ -1082,8 +1134,12 @@ function renderShop(){
     <div class="swatch">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.photoAlt||m.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:10px">`:ART[m.art]}</div>
     <div class="when"><span class="kind">${esc(m.status)}</span><span class="price">${esc(m.price)}</span></div>
     <h3>${esc(m.name)}</h3>
-    ${m.sizes?`<label for="sz-${m.id}">Size I'd want<select id="sz-${m.id}">${m.sizes.map(s=>`<option>${s}</option>`).join("")}</select></label>`:""}
-    <div class="actions">${m.buy?`<a class="btn small way" href="${esc(m.buy)}" target="_blank" rel="noopener">Buy now</a>`:`<button class="btn small" type="button" data-merch="${m.id}">Keep me posted</button>`}</div>
+    ${m.buy?`<div class="actions"><a class="btn small way" href="${esc(m.buy)}" target="_blank" rel="noopener">Buy now</a></div>`:`<form class="merch-form" data-merch="${m.id}">
+      ${m.sizes?`<label for="sz-${m.id}">Size I'd want<select id="sz-${m.id}" name="size">${m.sizes.map(s=>`<option>${s}</option>`).join("")}</select></label>`:""}
+      <label for="mn-${m.id}">Full name<input id="mn-${m.id}" name="name" autocomplete="name" required></label>
+      <label for="me-${m.id}">Email<input id="me-${m.id}" name="contact" type="email" autocomplete="email" required></label>
+      <div class="actions"><button class="btn small" type="submit">Keep me posted</button></div>
+    </form>`}
     <div class="status" role="status"></div>
   </article>`).join("");
 }
@@ -1115,6 +1171,20 @@ function showForm(name){
 $$(".choice[data-form]").forEach(b=>b.addEventListener("click",()=>showForm(b.dataset.form)));
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-tab]"); if(a) setTimeout(()=>showForm(a.dataset.tab),0)});
 $("#fb-anon").addEventListener("change",e=>$("#fb-name-wrap").hidden=e.target.checked);
+function fbOptions(type){
+  const past = hikes.filter(h=>new Date(h.date+"T23:59:59")<new Date()).sort((a,b)=>b.date.localeCompare(a.date));
+  const pick = type==="Monthly hike" ? past.filter(h=>h.kind==="hike"&&!h.collab)
+    : type==="Collab hike" ? past.filter(h=>h.kind==="hike"&&h.collab)
+    : type==="Retreat" ? past.filter(h=>h.kind==="retreat") : [];
+  const lbl = h => `${h.title.replace(/^HHC \| /,"")}, ${h.label||new Date(h.date+"T12:00:00").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}`;
+  $("#fb-list").innerHTML = pick.map(h=>`<option value="${esc(lbl(h))}">`).join("");
+  $("#fb-hike").placeholder = type==="Out of Office" ? "e.g. Shere team day, March 2027" : type==="Retreat" ? "e.g. Snowdon Retreat, October 2026" : type==="Collab hike" ? "e.g. Qi Gong & Breathwork, January 2027" : "e.g. Oxshott, December 2026";
+}
+$$('#f-feedback input[name="kind"]').forEach(i=>i.addEventListener("change",()=>{
+  $("#fb-rest").hidden=false;
+  $$("#f-feedback .fb-set").forEach(fs=>{const on=fs.dataset.fb===i.value; fs.hidden=!on; fs.disabled=!on;});
+  fbOptions(i.value);
+}));
 
 const LABEL = {suggest:"Hike/retreat idea",collab:"Collab idea",feedback:"Feedback",merch:"Merch interest",corporate:"Out of Office enquiry"};
 
@@ -1126,12 +1196,13 @@ async function saveEntry(entry){
       from_name: "Han's Hike Club website",
       "Type": LABEL[entry.type]
     };
-    const NM = entry.type==="corporate" ? {kind:"Team size",where:"Company",link:"Preferred dates"} : {kind:"Category",where:"Where / who",link:"Link"};
+    const NM = entry.type==="corporate" ? {kind:"Team size",where:"Company",link:"Preferred dates"} : entry.type==="feedback" ? {kind:"Event type",where:"Which one",link:"Link"} : entry.type==="merch" ? {kind:"Item",where:"Where / who",link:"Link"} : {kind:"Category",where:"Where / who",link:"Link"};
     if(entry.kind) fields[NM.kind] = entry.kind;
     if(entry.where) fields[NM.where] = entry.where;
     if(entry.link) fields[NM.link] = entry.link;
     if(entry.size) fields["Size"] = entry.size;
-    if(entry.message) fields["Message"] = entry.message;
+    (entry.extra||[]).forEach(([k,v])=>fields[k]=v);
+    if(entry.message) fields[entry.type==="feedback" ? "Keep, change or try" : "Message"] = entry.message;
     fields["From"] = entry.anon ? "Anonymous" : (entry.name || "Not given");
     if(entry.contact) fields["Contact"] = entry.contact;
     if(entry.contact && /@/.test(entry.contact)) fields.replyto = entry.contact;
@@ -1150,7 +1221,7 @@ async function saveEntry(entry){
 }
 
 function asText(entry){
-  return [`Han's Hike Club · ${LABEL[entry.type]}`, entry.kind, entry.where, entry.link, entry.message, entry.size&&("Size: "+entry.size), entry.name&&("From: "+entry.name), entry.contact&&("Contact: "+entry.contact)].filter(Boolean).join("\n");
+  return [`Han's Hike Club · ${LABEL[entry.type]}`, entry.kind, entry.where, entry.link, ...(entry.extra||[]).map(([k,v])=>k+": "+v), entry.message, entry.size&&("Size: "+entry.size), entry.name&&("From: "+entry.name), entry.contact&&("Contact: "+entry.contact)].filter(Boolean).join("\n");
 }
 
 function showStatus(box, ok, entry){
@@ -1168,22 +1239,25 @@ $$("form.box[data-type]").forEach(f=>f.addEventListener("submit",async e=>{
   const entry = {type:f.dataset.type, at:Date.now()};
   ["kind","where","link","message","name","contact"].forEach(k=>{const v=(fd.get(k)||"").toString().trim(); if(v) entry[k]=v});
   if(f.dataset.type==="feedback" && fd.get("anon")){ delete entry.name; entry.anon=true; }
+  const extra=[...fd.entries()].filter(([k,v])=>k.startsWith("q:")&&String(v).trim()).map(([k,v])=>[k.slice(2),String(v).trim()]);
+  if(extra.length) entry.extra=extra;
   const btn = $("button[type=submit]",f); btn.disabled=true;
   let ok=false; try{ await saveEntry(entry); ok=true }catch(err){ ok=false }
   btn.disabled=false;
   showStatus($(".status",f), ok, entry);
-  if(ok) f.reset(), $("#fb-name-wrap").hidden=true;
+  if(ok){ f.reset(); $("#fb-name-wrap").hidden=true; if(f.id==="f-feedback"){ $("#fb-rest").hidden=true; $$("#f-feedback .fb-set").forEach(fs=>{fs.hidden=true;fs.disabled=true}); } }
 }));
 
-document.addEventListener("click",async e=>{
-  const b = e.target.closest("[data-merch]"); if(!b) return;
-  const card = b.closest(".prod"); const m = MERCH.find(x=>x.id===b.dataset.merch);
-  const sz = $("select",card);
-  const entry = {type:"merch", at:Date.now(), kind:m.name, size: sz?sz.value:undefined};
+document.addEventListener("submit",async e=>{
+  const f = e.target.closest("form.merch-form"); if(!f) return;
+  e.preventDefault();
+  const card = f.closest(".prod"); const m = MERCH.find(x=>x.id===f.dataset.merch);
+  const fd = new FormData(f); const b = $("button[type=submit]",f);
+  const entry = {type:"merch", at:Date.now(), kind:m.name, size: fd.get("size")||undefined, name:(fd.get("name")||"").trim(), contact:(fd.get("contact")||"").trim()};
   b.disabled=true; let ok=false; try{await saveEntry(entry); ok=true}catch(err){}
   b.disabled=false;
   const box=$(".status",card);
-  if(ok){box.className="status show ok"; box.textContent="You're on the list. I'll message you when the drop opens."; b.textContent="On the list";}
+  if(ok){box.className="status show ok"; box.textContent="You're on the list. I'll email you when the drop opens."; b.textContent="On the list"; b.disabled=true;}
   else showStatus(box,false,{...entry,message:"Please keep me posted about this merch drop."});
 });
 
@@ -1212,6 +1286,7 @@ async function renderInbox(){
     const who = i.anon ? "Anonymous" : (i.name || (names[i.uid] && names[i.uid].name) || "A member");
     return `<div class="msg"><div class="top"><span class="chip ${i.type}">${LABEL[i.type]}</span><b style="color:var(--ink)">${esc(who)}</b><span>${new Date(i.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span></div>
       ${[i.kind,i.where,i.size&&("Size "+i.size)].filter(Boolean).map(x=>`<div style="font-weight:700">${esc(x)}</div>`).join("")}
+      ${(i.extra||[]).map(([k,v])=>`<div style="font-size:14px"><span style="color:var(--muted)">${esc(k)}:</span> ${esc(v)}</div>`).join("")}
       ${i.message?`<p>${esc(i.message)}</p>`:""}
       ${i.link?`<div>${esc(i.link)}</div>`:""}
       ${i.contact?`<div style="color:var(--muted);font-size:14px">Contact: ${esc(i.contact)}</div>`:""}
