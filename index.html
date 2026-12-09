@@ -78,7 +78,9 @@
 .ways-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .way-card{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s}
 .way-card:hover{transform:translateY(-2px);border-color:var(--moss)}
+.way-img{position:relative;display:block}
 .way-card img{width:100%;height:170px;object-fit:cover;display:block}
+.way-card img.way-badge{position:absolute;right:12px;bottom:-26px;width:68px;height:68px;border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.3);z-index:1}
 .way-card > div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .way-card p{font-size:15px;color:var(--muted)}
 .way-card .go{font-weight:700;font-size:15px;color:var(--moss);margin-top:auto}
@@ -387,10 +389,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <div class="mark">Four ways to hike with us</div>
       <h2 style="margin-bottom:20px">More than a monthly hike</h2>
       <div class="ways-grid">
-        <a class="way-card" href="#hikes-list"><img src="photos/ferns.jpg" alt="" loading="lazy"><div><span class="kind">Every month</span><h3>Monthly hikes</h3><p>Twenty people, long chatty walks and a village pub at the end. From £10.</p><span class="go">See upcoming hikes &rarr;</span></div></a>
-        <a class="way-card" href="#retreats"><img src="photos/snowdon-1.jpg" alt="" loading="lazy" style="object-position:center 60%"><div><span class="kind">4 a year</span><h3>Retreats</h3><p>Weekends away with a small group, from Snowdon and Dartmoor to our first trip abroad in the Tatra Mountains.</p><span class="go">See retreats &rarr;</span></div></a>
-        <a class="way-card" href="#out-of-office"><img src="photos/group-forest.jpg" alt="" loading="lazy"><div><span class="kind">For teams</span><h3>Out of Office</h3><p>Hosted hike days for office and remote teams. We sort the route, the pub and the risk assessments.</p><span class="go">Plan a team day &rarr;</span></div></a>
-        <a class="way-card" href="#ambassadors"><img src="photos/snowdon-2.jpg" alt="" loading="lazy" style="object-position:center 88%"><div><span class="kind">Across the UK</span><h3>Ambassador hikes</h3><p>Hike Club beyond London, led by trusted members in their own patch, with Han planning the route and the pub.</p><span class="go">Find out more &rarr;</span></div></a>
+        <a class="way-card" href="#hikes-list"><span class="way-img"><img src="photos/ferns.jpg" alt="" loading="lazy"><img class="way-badge" src="photos/badge-hhc.png" alt="Han's Hike Club logo" loading="lazy"></span><div><span class="kind">Every month</span><h3>Monthly hikes</h3><p>Twenty people, long chatty walks and a village pub at the end. From £10.</p><span class="go">See upcoming hikes &rarr;</span></div></a>
+        <a class="way-card" href="#retreats"><span class="way-img"><img src="photos/snowdon-1.jpg" alt="" loading="lazy" style="object-position:center 60%"><img class="way-badge" src="photos/badge-retreats.png" alt="HHC Retreats logo" loading="lazy"></span><div><span class="kind">4 a year</span><h3>Retreats</h3><p>Weekends away with a small group, from Snowdon and Dartmoor to our first trip abroad in the Tatra Mountains.</p><span class="go">See retreats &rarr;</span></div></a>
+        <a class="way-card" href="#out-of-office"><span class="way-img"><img src="photos/group-forest.jpg" alt="" loading="lazy"><img class="way-badge" src="out-of-office/ooo-logo.png" alt="Out of Office logo" loading="lazy"></span><div><span class="kind">For teams</span><h3>Out of Office</h3><p>Hosted hike days for office and remote teams. We sort the route, the pub and the risk assessments.</p><span class="go">Plan a team day &rarr;</span></div></a>
+        <a class="way-card" href="#ambassadors"><span class="way-img"><img src="photos/snowdon-2.jpg" alt="" loading="lazy" style="object-position:center 88%"><img class="way-badge" src="photos/badge-ambassadors.png" alt="HHC Ambassadors logo" loading="lazy"></span><div><span class="kind">Across the UK</span><h3>Ambassador hikes</h3><p>Hike Club beyond London, led by trusted members in their own patch, with Han planning the route and the pub.</p><span class="go">Find out more &rarr;</span></div></a>
       </div>
       <div class="ambassador-note" id="ambassadors">
         <div>
