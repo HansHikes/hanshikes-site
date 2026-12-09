@@ -119,6 +119,7 @@
 .ooo-tab{font:700 15px var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
 .ooo-tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .ooo-panel{margin-top:22px}
+.ooo-panel .split>div>h3{font-size:26px;margin-bottom:14px}
 @media (max-width:820px){.ooo-tabs{position:static;flex-wrap:nowrap;overflow-x:auto;margin-top:36px;-webkit-overflow-scrolling:touch}.ooo-tab{flex:none}}
 .ooo-panel>h3,.ooo-panel h3.sub{font-size:30px;margin-bottom:14px}
 .lead-muted{color:var(--muted);margin:-6px 0 16px}
@@ -600,9 +601,9 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     </div>
 
     <div class="ooo-facts">
-      <div><b>£85</b><span>per person, lunch included</span></div>
+      <div><b>Full day</b><span>10am to 5pm, pub lunch included</span></div>
       <div><b>10 to 30</b><span>people per team</span></div>
-      <div><b>7 to 10 km</b><span>10am to 5pm, about an hour from London</span></div>
+      <div><b>7 to 10 km</b><span>about an hour from London</span></div>
       <div><b>662</b><span>people led on the hill since 2024</span></div>
     </div>
 
@@ -616,8 +617,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
     <nav class="ooo-tabs" role="tablist" aria-label="About Out of Office">
       <button class="ooo-tab on" role="tab" aria-selected="true" data-otp="goals">Why it works</button>
-      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="pricing">Pricing &amp; what's included</button>
-      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="day">A sample day</button>
+      <button class="ooo-tab" role="tab" aria-selected="false" data-otp="included">What's included</button>
       <button class="ooo-tab" role="tab" aria-selected="false" data-otp="addons">Add-ons</button>
       <button class="ooo-tab" role="tab" aria-selected="false" data-otp="portal">Your team portal</button>
       <button class="ooo-tab" role="tab" aria-selected="false" data-otp="booking">Booking &amp; terms</button>
@@ -647,22 +647,8 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <p style="margin-top:12px;font-size:13.5px;color:var(--muted)">Sources: Kahoot! Workplace Culture and Connection Report 2026 · IPA TouchPoints 2026 · White et al., Scientific Reports, 2019 · Oppezzo and Schwartz, Stanford University, 2014.</p>
     </div>
 
-    <div class="ooo-panel" data-otpanel="pricing" hidden>
+    <div class="ooo-panel" data-otpanel="included" hidden>
       <div class="split">
-        <div class="price-card">
-          <span class="kind" style="color:#E9B200">Full Day Hike</span>
-          <div class="big">£85 <small>per person</small></div>
-          <p>10am to 5pm · 7 to 10 km. A guided countryside hike with your pub lunch included. Everyone gets a handwritten welcome card, a pair of Han's Hike Club socks, a flapjack at the top, and goes home with wildflower seeds to plant.</p>
-          <p style="color:#B9C4B8;font-size:15px">Minimum fee £850. Weekday and weekend dates. Drinks are paid by you.</p>
-        </div>
-        <div class="tiers">
-          <div class="tier"><b>Up to 10</b><span>Small team: a cosy, private group. The £850 minimum fee applies.</span></div>
-          <div class="tier"><b>11 to 20</b><span>One group: one walking group hosted by Han, at the per-person price.</span></div>
-          <div class="tier"><b>21 to 30</b><span>Department: two hosted groups with staggered starts, meeting in a private space for lunch.</span></div>
-          <p style="color:var(--muted);font-size:15px">Bigger than 30? Just ask. Based in London: teams more than 120 miles away pay extra travel costs.</p>
-        </div>
-      </div>
-      <div class="split" style="margin-top:30px">
         <div>
           <h3>What's included</h3>
           <ul class="ticklist">
@@ -672,6 +658,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
             <li>Coffee and toilet stops, and a booked pub lunch</li>
             <li>Hosting by Han, with short activities built around your goals</li>
             <li>A written risk assessment, weather monitoring and a first aid kit</li>
+            <li>For everyone: a handwritten welcome card, Han's Hike Club socks, a flapjack at the top and wildflower seeds to plant</li>
           </ul>
         </div>
         <div>
@@ -684,22 +671,6 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="ooo-panel" data-otpanel="day" hidden>
-      <h3>How the day runs</h3>
-      <p class="lead-muted">Sample day: Shere and the North Downs, Surrey Hills · about 9 km and roughly 2 hours on foot</p>
-      <div class="timeline" style="max-width:760px">
-        <div><b>08:20</b><span>Train from London (or a private coach)</span></div>
-        <div><b>10:00</b><span>Meet at the station: welcome, coffee and route briefing</span></div>
-        <div><b>10:30</b><span>Set off in pairs with a prompt card linked to your company goals</span></div>
-        <div><b>11:15</b><span>Shere village stop and a wander round the local woodwork shop</span></div>
-        <div><b>12:00</b><span>Up onto the North Downs: a short reflection at the viewpoint, and a treat at the top</span></div>
-        <div><b>13:30</b><span>Pub lunch at The Gomshall Mill, with positive gossip cards</span></div>
-        <div><b>15:30</b><span>Closing circle: one thing each person takes back to work</span></div>
-        <div><b>17:00</b><span>Head home</span></div>
-      </div>
-      <p style="margin-top:12px;color:var(--muted)">Goal activities are quick, around 5 minutes, then we keep walking.</p>
     </div>
 
     <div class="ooo-panel" data-otpanel="addons" hidden>
