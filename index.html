@@ -735,7 +735,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
   <section class="view" id="v-tatra-retreat" data-views="tatra-retreat">
     <p style="margin-bottom:16px"><a href="#retreats">&larr; All retreats</a></p>
     <div class="dm-hero">
-      <img src="photos/tatra-lake.jpg" alt="An alpine lake below jagged peaks in the Tatra Mountains" style="object-fit:cover">
+      <img src="photos/tatra-logo.jpg" alt="Tatra Mountains Retreat logo">
       <div>
         <div class="mark" style="color:#E9B200">October 2027 · Booking opens Monday 1 February</div>
         <h2>Tatra Mountains Retreat 2027</h2>
@@ -1026,7 +1026,7 @@ const DEFAULT_HIKES = [
   {id:"apr27",kind:"hike",title:"HHC | Sound Bath Edition",collab:"Alune",date:"2027-04-11",place:"Guildford",status:"soon",price:"£15 + 20p fee",note:"A hike that slows right down with a sound bath from Alune."},
   {id:"dartmoor27",kind:"retreat",title:"Dartmoor Retreat 2027",date:"2027-04-30",label:"30 Apr – 3 May 2027",place:"Dartmoor National Park",status:"open",spots:"2 more spots left",logo:"photos/dartmoor-logo.jpg",details:"#dartmoor-retreat",note:"Mixed gender retreat. A May Bank Holiday weekend with a whole farm to ourselves, two big Dartmoor hikes and long evenings together."},
   {id:"girls27",kind:"retreat",title:"Women's Only Retreat 2027",date:"2027-09-30",label:"2027 · dates TBC",place:"Location TBC",status:"soon",note:"Women's only retreat. Our second, after Snowdon sold out. Tell me where you'd love to go."},
-  {id:"tatra27",kind:"retreat",title:"Tatra Mountains Retreat 2027",date:"2027-10-15",label:"October 2027",place:"Tatra Mountains, Slovakia",status:"soon",details:"#tatra-retreat",note:"Our first retreat abroad. 3 nights at a ranch in Slovak Paradise National Park, 2 guided hikes to glacial lakes and autumn colours. Booking opens 1 February."},
+  {id:"tatra27",kind:"retreat",title:"Tatra Mountains Retreat 2027",date:"2027-10-15",label:"October 2027",place:"Tatra Mountains, Slovakia",status:"feb",logo:"photos/tatra-logo.jpg",details:"#tatra-retreat",note:"Our first retreat abroad. 3 nights at a ranch in Slovak Paradise National Park, 2 guided hikes to glacial lakes and autumn colours. Booking opens 1 February."},
   {id:"jan25",kind:"hike",title:"Lullingstone Circular",date:"2025-01-18",place:"Lullingstone Country Park, Kent",dist:"10.8",trail:"https://www.alltrails.com/en-gb/trail/england/kent/lullingstone-circular",note:"About 3.5 hours through the Darent Valley, finishing with lunch at The Bo Peep."},
   {id:"feb25",kind:"hike",title:"Kintbury Woodland & Kennet and Avon Canal Circular",date:"2025-02-09",place:"Kintbury, Berkshire",dist:"13.5",trail:"https://www.alltrails.com/en-gb/trail/england/berkshire/kintbury-woodland-and-canal-loop",note:"About 4 hours of woodland and canal towpath, finishing with lunch at The Dundas Arms."},
   {id:"mar25",kind:"hike",title:"Box Hill & Mickleham Circular",date:"2025-03-15",place:"Box Hill, Surrey",dist:"6.9",trail:"https://www.alltrails.com/en-gb/trail/england/surrey/box-hill-and-mickleham-circular",note:"About 3 hours over Box Hill, finishing with lunch at The King William IV in Mickleham."},
@@ -1065,7 +1065,7 @@ const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today = new Date(); today.setHours(0,0,0,0);
 const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-const STATUS = {open:["open","Booking open"],soon:["soon","Details soon"],soldout:["soldout","Sold out"]};
+const STATUS = {open:["open","Booking open"],soon:["soon","Details soon"],feb:["soon","Booking opens 1 Feb"],soldout:["soldout","Sold out"]};
 
 function applyConfig(){
   $$("[data-cfg-href]").forEach(a=>{
