@@ -297,17 +297,20 @@ fieldset.fb-set[hidden]{display:none}
 /* How it works */
 .rules{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
 .about-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
-.about-hero figure{margin:0;height:440px}
+.about-hero figure{margin:0;height:520px}
 .about-intro{display:grid;gap:14px}
 .about-intro h2{font-size:clamp(38px,5vw,56px)}
 .about-hand{font-family:var(--hand);font-size:30px;color:var(--moss);line-height:1.1;transform:rotate(-1.5deg);transform-origin:left}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.about-grid .note-card{align-content:start}
 .about-values,.about-trust{margin-top:44px}
 .about-values>h3,.about-trust>h3{font-size:30px;margin-bottom:14px}
-.about-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.about-photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:44px}
+.about-hero figure{position:relative}
+.about-cap{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.9);color:var(--moss);font-family:var(--hand);font-size:22px;padding:4px 12px;border-radius:10px;transform:rotate(-2deg)}
 .about-photos figure{margin:0;height:300px}
 .about-sign{margin-top:44px;max-width:760px}
-@media (max-width:820px){.about-hero,.about-grid{grid-template-columns:1fr}.about-hero figure{height:320px}.about-photos{grid-template-columns:1fr 1fr}.about-photos figure{height:220px}.about-photos figure:last-child{grid-column:1/-1}}
+@media (max-width:820px){.about-hero,.about-grid{grid-template-columns:1fr}.about-hero figure{height:320px}.about-photos{grid-template-columns:1fr 1fr}.about-photos figure{height:220px}.about-photos figure.wide{grid-column:1/-1}}
 .note-card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:14px}
 .note-card p{max-width:62ch}
 .note-card .sig{font-family:var(--hand);font-size:26px;color:var(--moss)}
@@ -564,7 +567,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
   <!-- HOW IT WORKS -->
   <section class="view" id="v-about" data-views="about">
     <div class="about-hero">
-      <figure><img class="photo" src="photos/pointing.jpg" alt="Han pointing out something in the woods to a member" style="object-position:center 30%"></figure>
+      <figure><img class="photo" src="photos/about-crumble.jpg" alt="Han smiling in the woods with her puppy Crumble peeking out of a front carrier" style="object-position:center 30%"><figcaption class="about-cap">Me and Crumble, my newest hiking buddy</figcaption></figure>
       <div class="about-intro">
         <div class="mark">Who am I</div>
         <h2>Hi, I'm Han 👋</h2>
@@ -608,9 +611,9 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     </div>
 
     <div class="about-photos">
-      <figure><img class="photo" src="photos/han-lakes.webp" alt="Han on a hillside above a lake" loading="lazy"></figure>
-      <figure><img class="photo" src="photos/arch.jpg" alt="Han walking under a stone arch" loading="lazy"></figure>
-      <figure><img class="photo" src="photos/han-tree.jpg" alt="Han looking up at a giant tree" loading="lazy" style="object-position:center 30%"></figure>
+      <figure class="wide"><img class="photo" src="photos/about-group.jpg" alt="Han crouching in the middle of a big Han's Hike Club group on a grassy hilltop" loading="lazy" style="object-position:center 62%"></figure>
+      <figure><img class="photo" src="photos/about-snowdon.jpg" alt="Han taking a selfie with a group of women cheering above a lake in Snowdonia" loading="lazy" style="object-position:30% center"></figure>
+      <figure><img class="photo" src="photos/about-ferns.jpg" alt="Han laughing with two members in the ferns" loading="lazy" style="object-position:45% center"></figure>
     </div>
 
     <div class="note-card about-sign">
