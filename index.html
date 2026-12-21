@@ -187,6 +187,9 @@ nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 nav.main a{font-size:14.5px;text-decoration:none;color:var(--ink);padding:7px 9px;border-radius:999px;font-weight:700}
 nav.main a:hover{background:var(--sheet)}
 nav.main a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.subtabs a{font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-decoration:none}
+.subtabs a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 nav.main a.owner{border:1.5px dashed var(--moss);color:var(--moss)}
 
 /* Hero */
@@ -361,7 +364,6 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <nav class="main" id="nav" aria-label="Sections">
       <a href="#hikes">Hikes</a>
       <a href="#retreats">Retreats</a>
-      <a href="#past">Past hikes</a>
       <a href="#perks">Member perks</a>
       <a href="#shop">Merch</a>
       <a href="#community">Community</a>
@@ -420,6 +422,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       </div>
     </div>
 
+    <nav class="subtabs" aria-label="Hikes">
+      <a href="#hikes" aria-current="page">Upcoming hikes</a>
+      <a href="#past">Past hikes</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.5" fill="var(--waymark)"/><path d="M4.5 9.5h7L9 7M11.5 9.5 9 12" stroke="#1A1A10" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Coming up</div>
@@ -472,6 +478,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- PAST -->
   <section class="view" id="v-past" data-views="past">
+    <nav class="subtabs" aria-label="Hikes">
+      <a href="#hikes">Upcoming hikes</a>
+      <a href="#past" aria-current="page">Past hikes</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark">The logbook</div>
@@ -1261,7 +1271,7 @@ function route(){
   if(v==="hans-tools" && !isOwner) v="home";
   $$(".view").forEach(s=>s.classList.toggle("on", s.dataset.views.split(" ").includes(v)));
   $$("[data-only]").forEach(el=>el.hidden = el.dataset.only!==v);
-  $$("#nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v || (v==="home"&&a.getAttribute("href")==="#hikes")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $$("#nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v || ((v==="home"||v==="past")&&a.getAttribute("href")==="#hikes")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $("#hero").hidden = v!=="home";
   if(anchor){ setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({block:"start"}),0); }
   else if(v!=="home") window.scrollTo({top:0});
