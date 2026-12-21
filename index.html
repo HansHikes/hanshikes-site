@@ -187,6 +187,16 @@ nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 nav.main a{font-size:14.5px;text-decoration:none;color:var(--ink);padding:7px 9px;border-radius:999px;font-weight:700}
 nav.main a:hover{background:var(--sheet)}
 nav.main a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+nav.main .dd{position:relative;display:flex}
+nav.main .caret{font-size:10px;margin-left:2px;opacity:.7}
+nav.main .dd-menu{display:none;position:absolute;top:100%;left:0;z-index:20;min-width:180px;padding:6px;margin-top:4px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);flex-direction:column;gap:2px}
+nav.main .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+nav.main .dd:hover .dd-menu,nav.main .dd:focus-within .dd-menu{display:flex}
+nav.main .dd-menu a{border-radius:10px;padding:8px 12px;white-space:nowrap}
+nav.main .dd-menu a:hover{background:var(--paper)}
+nav.main .dd-menu a[aria-current="page"]{background:var(--paper);color:var(--ink)}
+@media (hover:none){nav.main .dd:hover .dd-menu{display:none}}
+nav.main .dd.shut .dd-menu{display:none !important}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .subtabs a{font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-decoration:none}
 .subtabs a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -362,10 +372,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <span class="logo-chip"><img src="logo.png" alt="Han's Hike Club" width="68" height="44"></span>
     </a>
     <nav class="main" id="nav" aria-label="Sections">
-      <a href="#hikes">Hikes</a>
+      <div class="dd"><a href="#hikes" aria-haspopup="true">Hikes <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#hikes">Upcoming hikes</a><a href="#past">Past hikes</a></div></div>
       <a href="#retreats">Retreats</a>
       <a href="#shop">Merch</a>
-      <a href="#community">Community</a>
+      <div class="dd"><a href="#community" aria-haspopup="true">Community <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#community">WhatsApp &amp; CLIQ</a><a href="#perks">Member perks</a></div></div>
       <a href="#out-of-office">Out of Office</a>
       <a href="#about">Who am I</a>
       <a href="#how">How it works</a>
@@ -1270,6 +1280,7 @@ function renderShop(){
 
 /* ---------- routing ---------- */
 const VIEWS = ["home","hikes","retreats","past","perks","shop","community","out-of-office","dartmoor-retreat","tatra-retreat","about","how","say","hans-tools"];
+document.addEventListener("click",e=>{const m=e.target.closest(".dd-menu a"); if(m){ m.blur(); const d=m.closest(".dd"); d.classList.add("shut"); setTimeout(()=>d.classList.remove("shut"),400);} });
 function route(){
   let v = (location.hash||"#home").slice(1);
   let anchor=null;
@@ -1278,7 +1289,7 @@ function route(){
   if(v==="hans-tools" && !isOwner) v="home";
   $$(".view").forEach(s=>s.classList.toggle("on", s.dataset.views.split(" ").includes(v)));
   $$("[data-only]").forEach(el=>el.hidden = el.dataset.only!==v);
-  $$("#nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v || ((v==="home"||v==="past")&&a.getAttribute("href")==="#hikes") || (v==="perks"&&a.getAttribute("href")==="#community")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $$("#nav a").forEach(a=>{ const top=!a.closest(".dd-menu"); if(a.getAttribute("href")==="#"+v || (top&&(v==="home"||v==="past")&&a.getAttribute("href")==="#hikes") || (top&&v==="perks"&&a.getAttribute("href")==="#community")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $("#hero").hidden = v!=="home";
   if(anchor){ setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({block:"start"}),0); }
   else if(v!=="home") window.scrollTo({top:0});
