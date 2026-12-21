@@ -364,7 +364,6 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <nav class="main" id="nav" aria-label="Sections">
       <a href="#hikes">Hikes</a>
       <a href="#retreats">Retreats</a>
-      <a href="#perks">Member perks</a>
       <a href="#shop">Merch</a>
       <a href="#community">Community</a>
       <a href="#out-of-office">Out of Office</a>
@@ -496,6 +495,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- PERKS -->
   <section class="view" id="v-perks" data-views="perks">
+    <nav class="subtabs" aria-label="Community">
+      <a href="#community">Community</a>
+      <a href="#perks" aria-current="page">Member perks</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark">For members</div>
@@ -521,6 +524,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- COMMUNITY -->
   <section class="view" id="v-community" data-views="community">
+    <nav class="subtabs" aria-label="Community">
+      <a href="#community" aria-current="page">Community</a>
+      <a href="#perks">Member perks</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark">Where it all happens</div>
@@ -1271,7 +1278,7 @@ function route(){
   if(v==="hans-tools" && !isOwner) v="home";
   $$(".view").forEach(s=>s.classList.toggle("on", s.dataset.views.split(" ").includes(v)));
   $$("[data-only]").forEach(el=>el.hidden = el.dataset.only!==v);
-  $$("#nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v || ((v==="home"||v==="past")&&a.getAttribute("href")==="#hikes")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $$("#nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v || ((v==="home"||v==="past")&&a.getAttribute("href")==="#hikes") || (v==="perks"&&a.getAttribute("href")==="#community")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $("#hero").hidden = v!=="home";
   if(anchor){ setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({block:"start"}),0); }
   else if(v!=="home") window.scrollTo({top:0});
