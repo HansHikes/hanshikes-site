@@ -372,13 +372,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <span class="logo-chip"><img src="logo.png" alt="Han's Hike Club" width="68" height="44"></span>
     </a>
     <nav class="main" id="nav" aria-label="Sections">
-      <div class="dd"><a href="#hikes" aria-haspopup="true">Hikes <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#hikes">Upcoming hikes</a><a href="#past">Past hikes</a><a href="#how">How it works</a></div></div>
-      <a href="#retreats">Retreats</a>
-      <a href="#shop">Merch</a>
-      <div class="dd"><a href="#community" aria-haspopup="true">Community <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#community">WhatsApp &amp; CLIQ</a><a href="#perks">Member perks</a></div></div>
+      <div class="dd"><a href="#hikes" aria-haspopup="true">Hikes <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#hikes">Upcoming hikes</a><a href="#past">Past hikes</a><a href="#how">How it works</a><a href="#ambassadors">Ambassador hikes</a></div></div>
+      <div class="dd"><a href="#retreats" aria-haspopup="true">Retreats <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#retreats">All retreats</a><a href="#dartmoor-retreat">Dartmoor 2027</a><a href="#tatra-retreat">Tatra Mountains 2027</a></div></div>
+      <div class="dd"><a href="#community" aria-haspopup="true">Community <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#community">WhatsApp &amp; CLIQ</a><a href="#perks">Member perks</a><a href="#shop">Merch</a></div></div>
       <a href="#out-of-office">Out of Office</a>
-      <a href="#about">Who am I</a>
-      <a href="#say">Have your say</a>
+      <div class="dd"><a href="#about" aria-haspopup="true">About <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#about">Who am I</a><a href="#say">Have your say</a></div></div>
       <a href="#hans-tools" class="owner" id="ownerLink" hidden>Han's tools</a>
     </nav>
   </div>
@@ -473,6 +471,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- RETREATS -->
   <section class="view" id="v-retreats" data-views="retreats">
+    <nav class="subtabs" aria-label="Retreats">
+      <a href="#retreats" aria-current="page">All retreats</a>
+      <a href="#dartmoor-retreat">Dartmoor 2027</a>
+      <a href="#tatra-retreat">Tatra Mountains 2027</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark">Weekends away</div>
@@ -509,6 +512,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <nav class="subtabs" aria-label="Community">
       <a href="#community">Community</a>
       <a href="#perks" aria-current="page">Member perks</a>
+      <a href="#shop">Merch</a>
     </nav>
     <div class="head">
       <div>
@@ -523,6 +527,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- SHOP -->
   <section class="view" id="v-shop" data-views="shop">
+    <nav class="subtabs" aria-label="Community">
+      <a href="#community">Community</a>
+      <a href="#perks">Member perks</a>
+      <a href="#shop" aria-current="page">Merch</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark">Designed by Han</div>
@@ -538,6 +547,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <nav class="subtabs" aria-label="Community">
       <a href="#community" aria-current="page">Community</a>
       <a href="#perks">Member perks</a>
+      <a href="#shop">Merch</a>
     </nav>
     <div class="head">
       <div>
@@ -594,6 +604,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- HOW IT WORKS -->
   <section class="view" id="v-about" data-views="about">
+    <nav class="subtabs" aria-label="About">
+      <a href="#about" aria-current="page">Who am I</a>
+      <a href="#say">Have your say</a>
+    </nav>
     <div class="about-hero">
       <figure><img class="photo" src="photos/about-crumble.jpg" alt="Han smiling in the woods with her puppy Crumble peeking out of a front carrier" style="object-position:center 30%"></figure>
       <div class="about-intro">
@@ -779,6 +793,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- DARTMOOR RETREAT (not in menu) -->
   <section class="view" id="v-dartmoor-retreat" data-views="dartmoor-retreat">
+    <nav class="subtabs" aria-label="Retreats">
+      <a href="#retreats">All retreats</a>
+      <a href="#dartmoor-retreat" aria-current="page">Dartmoor 2027</a>
+      <a href="#tatra-retreat">Tatra Mountains 2027</a>
+    </nav>
     <p style="margin-bottom:16px"><a href="#retreats">&larr; All retreats</a></p>
     <div class="dm-hero">
       <img src="photos/dartmoor-logo.jpg" alt="Dartmoor Retreat logo">
@@ -840,6 +859,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- TATRA RETREAT (not in menu) -->
   <section class="view" id="v-tatra-retreat" data-views="tatra-retreat">
+    <nav class="subtabs" aria-label="Retreats">
+      <a href="#retreats">All retreats</a>
+      <a href="#dartmoor-retreat">Dartmoor 2027</a>
+      <a href="#tatra-retreat" aria-current="page">Tatra Mountains 2027</a>
+    </nav>
     <p style="margin-bottom:16px"><a href="#retreats">&larr; All retreats</a></p>
     <div class="dm-hero">
       <img src="photos/tatra-logo.jpg" alt="Tatra Mountains Retreat logo">
@@ -941,6 +965,10 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
   <!-- HAVE YOUR SAY -->
   <section class="view" id="v-say" data-views="say">
+    <nav class="subtabs" aria-label="About">
+      <a href="#about">Who am I</a>
+      <a href="#say" aria-current="page">Have your say</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark">Your ideas shape the club</div>
@@ -1295,7 +1323,8 @@ function route(){
   if(v==="hans-tools" && !isOwner) v="home";
   $$(".view").forEach(s=>s.classList.toggle("on", s.dataset.views.split(" ").includes(v)));
   $$("[data-only]").forEach(el=>el.hidden = el.dataset.only!==v);
-  $$("#nav a").forEach(a=>{ const top=!a.closest(".dd-menu"); if(a.getAttribute("href")==="#"+v || (top&&(v==="home"||v==="past"||v==="how")&&a.getAttribute("href")==="#hikes") || (top&&v==="perks"&&a.getAttribute("href")==="#community")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  const PARENT={home:"hikes",past:"hikes",how:"hikes","dartmoor-retreat":"retreats","tatra-retreat":"retreats",perks:"community",shop:"community",say:"about"};
+  $$("#nav a").forEach(a=>{ const top=!a.closest(".dd-menu"); const h=a.getAttribute("href"); if(h==="#"+v || (top&&h==="#"+PARENT[v])) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $("#hero").hidden = v!=="home";
   if(anchor){ setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({block:"start"}),0); }
   else if(v!=="home") window.scrollTo({top:0});
