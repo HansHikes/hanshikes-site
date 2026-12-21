@@ -372,13 +372,12 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       <span class="logo-chip"><img src="logo.png" alt="Han's Hike Club" width="68" height="44"></span>
     </a>
     <nav class="main" id="nav" aria-label="Sections">
-      <div class="dd"><a href="#hikes" aria-haspopup="true">Hikes <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#hikes">Upcoming hikes</a><a href="#past">Past hikes</a></div></div>
+      <div class="dd"><a href="#hikes" aria-haspopup="true">Hikes <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#hikes">Upcoming hikes</a><a href="#past">Past hikes</a><a href="#how">How it works</a></div></div>
       <a href="#retreats">Retreats</a>
       <a href="#shop">Merch</a>
       <div class="dd"><a href="#community" aria-haspopup="true">Community <span class="caret" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#community">WhatsApp &amp; CLIQ</a><a href="#perks">Member perks</a></div></div>
       <a href="#out-of-office">Out of Office</a>
       <a href="#about">Who am I</a>
-      <a href="#how">How it works</a>
       <a href="#say">Have your say</a>
       <a href="#hans-tools" class="owner" id="ownerLink" hidden>Han's tools</a>
     </nav>
@@ -434,6 +433,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <nav class="subtabs" aria-label="Hikes">
       <a href="#hikes" aria-current="page">Upcoming hikes</a>
       <a href="#past">Past hikes</a>
+      <a href="#how">How it works</a>
     </nav>
     <div class="head">
       <div>
@@ -490,6 +490,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <nav class="subtabs" aria-label="Hikes">
       <a href="#hikes">Upcoming hikes</a>
       <a href="#past" aria-current="page">Past hikes</a>
+      <a href="#how">How it works</a>
     </nav>
     <div class="head">
       <div>
@@ -651,6 +652,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
   </section>
 
   <section class="view" id="v-how" data-views="how">
+    <nav class="subtabs" aria-label="Hikes">
+      <a href="#hikes">Upcoming hikes</a>
+      <a href="#past">Past hikes</a>
+      <a href="#how" aria-current="page">How it works</a>
+    </nav>
     <div class="head">
       <div>
         <div class="mark">Values, rules and terms</div>
@@ -1289,7 +1295,7 @@ function route(){
   if(v==="hans-tools" && !isOwner) v="home";
   $$(".view").forEach(s=>s.classList.toggle("on", s.dataset.views.split(" ").includes(v)));
   $$("[data-only]").forEach(el=>el.hidden = el.dataset.only!==v);
-  $$("#nav a").forEach(a=>{ const top=!a.closest(".dd-menu"); if(a.getAttribute("href")==="#"+v || (top&&(v==="home"||v==="past")&&a.getAttribute("href")==="#hikes") || (top&&v==="perks"&&a.getAttribute("href")==="#community")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $$("#nav a").forEach(a=>{ const top=!a.closest(".dd-menu"); if(a.getAttribute("href")==="#"+v || (top&&(v==="home"||v==="past"||v==="how")&&a.getAttribute("href")==="#hikes") || (top&&v==="perks"&&a.getAttribute("href")==="#community")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $("#hero").hidden = v!=="home";
   if(anchor){ setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({block:"start"}),0); }
   else if(v!=="home") window.scrollTo({top:0});
